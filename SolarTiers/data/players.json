@@ -1,0 +1,99 @@
+{
+  "players": [
+    {
+      "username": "_MatchOver",
+      "country": "US",
+      "points": 248,
+      "title": "Combat Ace",
+      "verified": true,
+      "rankings": {
+        "Sword": "LT1",
+        "Axe": "HT1",
+        "UHC": "HT3",
+        "Pot": "HT1",
+        "NethOP": "LT1",
+        "SMP": "LT2",
+        "Mace": "HT4",
+        "Vanilla": "HT4"
+      },
+      "previous": {}
+    },
+    {
+      "username": "JNodo",
+      "country": "GB",
+      "points": 210,
+      "title": "Combat Ace",
+      "verified": true,
+      "rankings": {
+        "Sword": "LT1",
+        "Axe": "LT2",
+        "UHC": "HT1",
+        "Pot": "LT1",
+        "NethOP": "LT2",
+        "SMP": "LT2",
+        "Mace": "UR",
+        "Vanilla": "UR"
+      },
+      "previous": {
+        "Axe": "LT1",
+        "Pot": "HT2"
+      }
+    },
+    {
+      "username": "Eyesout",
+      "country": "DE",
+      "points": 186,
+      "title": "Combat Ace",
+      "verified": true,
+      "rankings": {
+        "Sword": "HT2",
+        "Axe": "LT3",
+        "UHC": "HT2",
+        "Pot": "HT2",
+        "NethOP": "UR",
+        "SMP": "HT2",
+        "Mace": "HT1",
+        "Vanilla": "UR"
+      },
+      "previous": {}
+    },
+    {
+      "username": "WildSamurai_",
+      "country": "FR",
+      "points": 122,
+      "title": "Combat Ace",
+      "verified": false,
+      "rankings": {
+        "Sword": "LT2",
+        "Axe": "LT2",
+        "UHC": "UR",
+        "Pot": "HT1",
+        "NethOP": "LT3",
+        "SMP": "LT3",
+        "Mace": "LT3",
+        "Vanilla": "HT4"
+      },
+      "previous": {
+        "Pot": "LT1"
+      }
+    },
+    {
+      "username": "Silvyri0n",
+      "country": "CA",
+      "points": 120,
+      "title": "Combat Ace",
+      "verified": true,
+      "rankings": {
+        "Sword": "HT3",
+        "Axe": "LT2",
+        "UHC": "HT3",
+        "Pot": "LT2",
+        "NethOP": "HT3",
+        "SMP": "HT3",
+        "Mace": "LT2",
+        "Vanilla": "LT2"
+      },
+      "previous": {}
+    }
+  ]
+}
