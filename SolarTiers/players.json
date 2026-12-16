@@ -1,0 +1,79 @@
+{
+  "players": [
+    {
+      "username": "Kradusss",
+      "region": "EU",
+      "verified": true,
+      "rankings": {
+        "Sword": "LT3",
+        "Axe": "UR",
+        "UHC": "UR",
+        "Pot": "LT3",
+        "NethOP": "HT4",
+        "SMP": "UR",
+        "Mace": "UR",
+        "Vanilla": "UR"
+      }
+    },
+    {
+      "username": "_XARBE",
+      "region": "EU",
+      "verified": true,
+      "rankings": {
+        "Sword": "LT3",
+        "Axe": "UR",
+        "UHC": "UR",
+        "Pot": "UR",
+        "NethOP": "UR",
+        "SMP": "UR",
+        "Mace": "UR",
+        "Vanilla": "UR"
+      }
+    },
+    {
+      "username": "tato_17",
+      "region": "EU",
+      "verified": false,
+      "rankings": {
+        "Sword": "LT5",
+        "Axe": "UR",
+        "UHC": "UR",
+        "Pot": "UR",
+        "NethOP": "UR",
+        "SMP": "UR",
+        "Mace": "LT4",
+        "Vanilla": "UR"
+      }
+    },
+    {
+      "username": "zukiGog",
+      "region": "EU",
+      "verified": false,
+      "rankings": {
+        "Sword": "HT5",
+        "Axe": "UR",
+        "UHC": "UR",
+        "Pot": "UR",
+        "NethOP": "UR",
+        "SMP": "UR",
+        "Mace": "UR",
+        "Vanilla": "UR"
+      }
+    },
+    {
+      "username": "_GEGELA_",
+      "region": "EU",
+      "verified": false,
+      "rankings": {
+        "Sword": "LT4",
+        "Axe": "UR",
+        "UHC": "UR",
+        "Pot": "UR",
+        "NethOP": "UR",
+        "SMP": "UR",
+        "Mace": "UR",
+        "Vanilla": "UR"
+      }
+    }
+  ]
+}
