@@ -3,7 +3,6 @@
     {
       "username": "Kradusss",
       "region": "EU",
-      "verified": true,
       "rankings": {
         "Sword": "LT3",
         "Axe": "UR",
@@ -61,23 +60,9 @@
       }
     },
     {
-      "username": "_GEGELA_",
-      "region": "EU",
-      "verified": false,
-      "rankings": {
-        "Sword": "LT4",
-        "Axe": "UR",
-        "UHC": "UR",
-        "Pot": "UR",
-        "NethOP": "UR",
-        "SMP": "UR",
-        "Mace": "UR",
-        "Vanilla": "UR"
-      }
-    },
-    {
       "username": "Certifiedbunz",
       "region": "EU",
+      "verified": false,
       "rankings": {
         "Sword": "UR",
         "Axe": "UR",
@@ -85,6 +70,34 @@
         "Pot": "UR",
         "NethOP": "HT3",
         "SMP": "HT3",
+        "Mace": "UR",
+        "Vanilla": "UR"
+      }
+    },
+    {
+      "username": "T_h_r_i_f_t_y",
+      "region": "EU",
+      "rankings": {
+        "Sword": "UR",
+        "Axe": "UR",
+        "UHC": "UR",
+        "Pot": "UR",
+        "NethOP": "UR",
+        "SMP": "UR",
+        "Mace": "UR",
+        "Vanilla": "LT3"
+      }
+    },
+    {
+      "username": "_GEGELA_",
+      "region": "EU",
+      "rankings": {
+        "Sword": "LT4",
+        "Axe": "UR",
+        "UHC": "UR",
+        "Pot": "UR",
+        "NethOP": "UR",
+        "SMP": "UR",
         "Mace": "UR",
         "Vanilla": "UR"
       }
