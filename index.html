@@ -1169,6 +1169,7 @@ function renderOverall(list){
  bindModeTooltips();
  bindPlayerContextMenus();
 }
+
 function bindModeTooltips(){
  document.querySelectorAll(".overall-mode[data-mode-name]").forEach(el=>{
   el.onmouseenter=()=>showTierTooltipForEl(el);
