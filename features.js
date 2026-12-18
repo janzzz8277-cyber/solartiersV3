@@ -44,6 +44,13 @@ document.head.appendChild(Object.assign(document.createElement("style"),{textCon
 .cmp-row .m img{width:22px;height:22px;object-fit:contain}.cmp-row em{font-style:normal}
 .cmp-sum{margin:16px 0 0;text-align:center;font-weight:800;color:#e9d5ff}
 
+/* compare button icon (compare.png) */
+.cmp-btn{display:inline-flex;align-items:center;gap:9px}
+.cmp-btn img{width:20px;height:20px;object-fit:contain;display:block;filter:brightness(0) invert(1);transition:transform .6s ${EASE}}
+.cmp-btn:hover img{transform:scale(1.12) rotate(-6deg)}
+.cmp-title{display:flex;align-items:center;gap:10px}
+.cmp-title img{width:24px;height:24px;object-fit:contain;filter:brightness(0) invert(1)}
+
 /* phone polish */
 @media(max-width:720px){
  .chg{grid-template-columns:30px 1fr auto;gap:8px}
@@ -74,13 +81,80 @@ document.head.appendChild(Object.assign(document.createElement("style"),{textCon
 }
 `}));
 
+/* ---------- tier list: no region chips, bigger players, smooth hover ---------- */
+document.head.appendChild(Object.assign(document.createElement("style"),{textContent:`
+/* region chips removed */
+.rfilter{display:none!important}
+
+/* bigger players (desktop) */
+@media(min-width:1101px){
+ .overall-card{grid-template-columns:58px 106px minmax(250px,1fr) auto;min-height:128px;padding:9px 26px;gap:12px}
+ .overall-place{font-size:32px}
+ .overall-avatar{width:96px;height:96px}
+ .overall-player .username{font-size:22px;gap:9px}
+ .overall-score{font-size:14px;margin-top:8px}
+ .overall-score b{font-size:16px}
+ .reg{font-size:11px;padding:4px 10px}
+ .overall-modes{grid-template-columns:repeat(8,57px);gap:5px}
+ .overall-mode{width:57px}
+ .overall-mode-icon{width:49px;height:49px;padding:9px}
+ .overall-mode-tier{font-size:13px}
+ .pcard{min-height:70px;padding:9px 13px;gap:12px}
+ .pskin{width:47px;height:47px;border-radius:9px}
+ .pname{font-size:15px}
+ .tier-chip{font-size:10.5px;padding:4px 7px}
+ .colhead{height:60px;font-size:23px}
+}
+@media(min-width:901px) and (max-width:1100px){
+ .overall-card{min-height:124px}
+ .overall-avatar{width:84px;height:84px}
+ .overall-player .username{font-size:21px}
+}
+
+/* smooth hover, cyberx style */
+.overall-card,.pcard{position:relative;overflow:hidden;isolation:isolate}
+.overall-card{transition:background-color .7s ${EASE},translate .7s ${EASE},box-shadow .7s ${EASE}}
+.overall-card:hover{transform:none;translate:8px 0;background:#1b0f31;box-shadow:inset 0 0 0 1px #7e47c733}
+.overall-card:before{content:"";position:absolute;left:0;top:14%;bottom:14%;width:3px;border-radius:3px;background:var(--get-started);box-shadow:0 0 16px #A855F7;transform:scaleY(0);transform-origin:center;transition:transform .7s ${EASE};pointer-events:none;z-index:2}
+.overall-card:hover:before{transform:scaleY(1)}
+.overall-card:after,.pcard:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;z-index:-1;transition:opacity .7s ${EASE};background:radial-gradient(460px circle at var(--mx,30%) var(--my,50%),#a855f730,transparent 70%)}
+.overall-card:hover:after,.pcard:hover:after{opacity:1}
+.overall-avatar{transition:transform .8s ${EASE},filter .8s ${EASE}}
+.overall-card:hover .overall-avatar{transform:translateY(-4px) scale(1.07);filter:drop-shadow(0 12px 22px #000b) drop-shadow(0 0 14px #a855f755)}
+.overall-place{transition:transform .7s ${EASE},color .7s ${EASE}}
+.overall-card:hover .overall-place{transform:scale(1.14)}
+.overall-player .username span{transition:letter-spacing .7s ${EASE},color .6s ${EASE}}
+.overall-card:hover .overall-player .username span{letter-spacing:.6px;color:#f3e8ff}
+.overall-mode,.overall-mode-icon{transition:transform .6s ${EASE},box-shadow .6s ${EASE},background-color .5s ${EASE}}
+.overall-card:hover .overall-mode,.overall-card:hover .overall-mode-icon,.overall-mode:hover,.overall-mode:hover .overall-mode-icon{transform:none!important;transition:none!important}
+
+.pcard{transition:background-color .7s ${EASE},translate .7s ${EASE}}
+.pcard:hover{translate:none;background:#2b194b}
+.pskin{transition:border-color .6s}
+.pcard:hover .pskin{transform:none;border-color:#c084fc88}
+.pname{transition:color .6s ${EASE}}
+.pcard:hover .pname{letter-spacing:normal;color:#f3e8ff}
+.chev{transition:none}
+.pcard:hover .chev{transform:none}
+@media(hover:none){.overall-card:hover,.pcard:hover{translate:none}}
+`}));
+
+// light that follows the mouse on player rows
+document.addEventListener("pointermove",e=>{
+  const c=e.target.closest?.(".overall-card,.pcard");
+  if(!c)return;
+  const r=c.getBoundingClientRect();
+  c.style.setProperty("--mx",e.clientX-r.left+"px");
+  c.style.setProperty("--my",e.clientY-r.top+"px");
+});
+
 /* ---------- recent changes ---------- */
 const panel=Object.assign(document.createElement("div"),{className:"panel recent"});
 (q(".home-more")||q(".podium")||q(".home-grid")).after(panel);
 let seen="";
 setInterval(()=>{
   if(typeof players==="undefined")return;
-  const events=players.flatMap(p=>(p.history||[]).map(h=>({...h,name:p.username,p}))).sort((a,b)=>b.t-a.t).slice(0,8);
+  const events=players.flatMap(p=>(p.history||[]).map(h=>({...h,name:p.username,p}))).sort((a,b)=>b.t-a.t).slice(0,10);
   const key=JSON.stringify(events.map(e=>[e.name,e.mode,e.to,e.t]));
   if(key===seen)return;
   seen=key;
@@ -98,27 +172,29 @@ setInterval(()=>{
   });
 },1200);
 
-// admin save: write down which tiers changed
+// admin save: write down which tiers changed (also for brand new players)
 const saveBtn=document.getElementById("savePlayer");
 const baseSave=saveBtn.onclick;
 saveBtn.onclick=e=>{
   const old=players.find(p=>p.username===editing);
-  const before=old?{...old.rankings}:null;
+  const isNew=!old;
+  const before=old?{...old.rankings}:{};
   const history=old?.history;
   const name=document.getElementById("fName").value.trim();
   baseSave.call(saveBtn,e);
   const p=players.find(x=>x.username===name);
-  if(!p||!before)return;
+  if(!p)return;
   const add=gm.filter(m=>(before[m]||"UR")!==(p.rankings?.[m]||"UR"))
     .map(m=>({mode:m,from:before[m]||"UR",to:p.rankings[m]||"UR",t:Date.now()}));
   if(!add.length)return;
   p.history=[...(p.history||history||[]),...add].slice(-20);
   persist();render();
+  seen=""; // refresh the Recent Changes panel right away
 };
 
 /* ---------- compare ---------- */
 const modal=Object.assign(document.createElement("div"),{className:"modal",id:"cmpModal"});
-modal.innerHTML=`<div class="box cmp"><div class="boxhead"><h2>Compare players</h2><button class="close" type="button">✕</button></div>
+modal.innerHTML=`<div class="box cmp"><div class="boxhead"><h2 class="cmp-title"><img src="compare.png" alt="">Compare players</h2><button class="close" type="button">✕</button></div>
 <div class="boxbody"><div class="cmp-pick"><select id="cmpA"></select><span>VS</span><select id="cmpB"></select></div><div id="cmpOut"></div></div></div>`;
 document.body.append(modal);
 const A=q("#cmpA"),B=q("#cmpB"),out=q("#cmpOut");
@@ -154,7 +230,8 @@ function show(){
   all(".cmp-p",out).forEach((el,i)=>el.animate([{opacity:0,scale:".92"},{opacity:1,scale:"1"}],{duration:600,delay:i*80,easing:EASE,fill:"backwards"}));
 }
 A.onchange=B.onchange=show;
-const open=Object.assign(document.createElement("button"),{className:"btn",type:"button",textContent:"⚖ COMPARE"});
+const open=Object.assign(document.createElement("button"),{className:"btn cmp-btn",type:"button"});
+open.innerHTML=`<img src="compare.png" alt=""><span>COMPARE</span>`;
 open.onclick=()=>{fill();show();openM("cmpModal")};
 q("#tiers .tools").prepend(open);
 
