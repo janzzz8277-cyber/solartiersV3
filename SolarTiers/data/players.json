@@ -12,12 +12,12 @@
         "SMP": "HT4",
         "Mace": "UR",
         "Vanilla": "UR"
-      }
+      },
+      "uuid": "f845a190-f2d1-46ca-b91c-57afa2ac1fa1"
     },
     {
       "username": "_XARBE",
       "region": "EU",
-      "verified": true,
       "rankings": {
         "Sword": "LT3",
         "Axe": "UR",
@@ -27,10 +27,11 @@
         "SMP": "LT4",
         "Mace": "UR",
         "Vanilla": "UR"
-      }
+      },
+      "uuid": "2fa82c23-fac4-4430-ac03-7cd42646bf5a"
     },
     {
-      "username": "tato_17",
+      "username": "Tato_17",
       "region": "EU",
       "verified": false,
       "rankings": {
@@ -42,7 +43,8 @@
         "SMP": "UR",
         "Mace": "LT4",
         "Vanilla": "UR"
-      }
+      },
+      "uuid": "79105310-68c9-40f3-8158-ebd7f6fd205e"
     },
     {
       "username": "zukiGog",
@@ -57,12 +59,12 @@
         "SMP": "UR",
         "Mace": "UR",
         "Vanilla": "UR"
-      }
+      },
+      "uuid": "72234a29-9908-461a-a7f0-28e45aed374f"
     },
     {
       "username": "Certifiedbunz",
       "region": "EU",
-      "verified": false,
       "rankings": {
         "Sword": "HT4",
         "Axe": "UR",
@@ -72,7 +74,8 @@
         "SMP": "HT3",
         "Mace": "UR",
         "Vanilla": "UR"
-      }
+      },
+      "uuid": "0b301f26-f62f-4d37-b597-9c600d0a7116"
     },
     {
       "username": "T_h_r_i_f_t_y",
@@ -86,13 +89,29 @@
         "SMP": "UR",
         "Mace": "UR",
         "Vanilla": "LT3"
-      }
+      },
+      "uuid": "b8defde1-7434-49d1-a4d4-a4255814e6b7"
     },
     {
       "username": "_GEGELA_",
       "region": "EU",
       "rankings": {
         "Sword": "LT4",
+        "Axe": "UR",
+        "UHC": "UR",
+        "Pot": "UR",
+        "NethOP": "UR",
+        "SMP": "UR",
+        "Mace": "UR",
+        "Vanilla": "UR"
+      },
+      "uuid": "103d00d7-454d-45c4-9111-8f96aca56b72"
+    },
+    {
+      "username": "wrstGIO",
+      "region": "EU",
+      "rankings": {
+        "Sword": "HT5",
         "Axe": "UR",
         "UHC": "UR",
         "Pot": "UR",
