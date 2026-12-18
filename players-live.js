@@ -26,14 +26,11 @@ async function sync(){
 const SKIN=/(mc-heads\.net\/(?:avatar|body)\/|render\.crafty\.gg\/3d\/bust\/)([^\/?]+)([^?]*)$/;
 function fix(img){
   const m=(img.getAttribute("src")||"").match(SKIN);
-  if(!m)return;
+  if(!m||m[1].startsWith("render.crafty"))return; // the 3D bust stays as it is
   const name=decodeURIComponent(m[2]);
   const p=players.find(x=>x.username===name||x.uuid===name);
-  const id=p?.uuid||m[2];
-  const bust=m[1].startsWith("render.crafty");
-  if(!bust&&!p?.uuid)return;
-  if(bust){img.style.objectFit="cover";img.style.objectPosition="top"}
-  img.src=bust?`https://mc-heads.net/body/${id}/200?t=${hour()}`:`https://${m[1]}${id}${m[3]}?t=${hour()}`;
+  if(!p?.uuid)return;
+  img.src=`https://${m[1]}${p.uuid}${m[3]}?t=${hour()}`;
 }
 
 // pictures already on the page
