@@ -10,9 +10,9 @@ actions.after(status);
 
 setup.onclick=()=>{
   const old=read()||{};
-  const repo=prompt("Repository (username/repo)",old.repo||"");
+  const repo=prompt("Repository (username/repo)",old.repo||"janzzz8277-cyber/solartiersV3");
   if(!repo)return;
-  const path=prompt("Path to players.json in the repository",old.path||"data/players.json");
+  const path=prompt("Path to players.json in the repository",old.path||"SolarTiers/data/players.json");
   if(!path)return;
   const token=prompt("GitHub token (stays in this browser only)",old.token||"");
   if(!token)return;
@@ -31,7 +31,10 @@ async function upload(){
     if(!current.ok&&current.status!==404)throw new Error(current.status);
     const sha=current.ok?(await current.json()).sha:undefined;
     const bytes=new TextEncoder().encode(JSON.stringify({players},null,2));
-    const content=btoa(String.fromCharCode(...bytes));
+    // encode in chunks so big files do not break btoa
+    let bin="";
+    for(let i=0;i<bytes.length;i+=8192)bin+=String.fromCharCode(...bytes.subarray(i,i+8192));
+    const content=btoa(bin);
     const res=await fetch(url,{method:"PUT",headers,body:JSON.stringify({message:"Update players",content,sha})});
     if(!res.ok)throw new Error(res.status);
     status.textContent="✔ Published. The live site updates in a minute or two.";
