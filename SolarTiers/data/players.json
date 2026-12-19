@@ -10,10 +10,81 @@
         "Pot": "LT3",
         "NethOP": "HT4",
         "SMP": "HT4",
-        "Mace": "LT4",
+        "Mace": "UR",
         "Vanilla": "UR"
       },
-      "uuid": "f845a190-f2d1-46ca-b91c-57afa2ac1fa1"
+      "uuid": "f845a190-f2d1-46ca-b91c-57afa2ac1fa1",
+      "roles": [
+        "Tester"
+      ],
+      "history": [
+        {
+          "mode": "Axe",
+          "from": "UR",
+          "to": "LT2",
+          "t": 1797675188916
+        },
+        {
+          "mode": "Axe",
+          "from": "LT2",
+          "to": "HT2",
+          "t": 1797675194927
+        },
+        {
+          "mode": "UHC",
+          "from": "UR",
+          "to": "HT1",
+          "t": 1797675202234
+        },
+        {
+          "mode": "Mace",
+          "from": "UR",
+          "to": "HT1",
+          "t": 1797675211347
+        },
+        {
+          "mode": "Vanilla",
+          "from": "UR",
+          "to": "HT1",
+          "t": 1797675219384
+        },
+        {
+          "mode": "Sword",
+          "from": "LT3",
+          "to": "HT1",
+          "t": 1797675228607
+        },
+        {
+          "mode": "Sword",
+          "from": "HT1",
+          "to": "LT3",
+          "t": 1797675247752
+        },
+        {
+          "mode": "Axe",
+          "from": "HT2",
+          "to": "UR",
+          "t": 1797675247752
+        },
+        {
+          "mode": "UHC",
+          "from": "HT1",
+          "to": "UR",
+          "t": 1797675247752
+        },
+        {
+          "mode": "Mace",
+          "from": "HT1",
+          "to": "UR",
+          "t": 1797675247752
+        },
+        {
+          "mode": "Vanilla",
+          "from": "HT1",
+          "to": "UR",
+          "t": 1797675247752
+        }
+      ]
     },
     {
       "username": "_XARBE",
