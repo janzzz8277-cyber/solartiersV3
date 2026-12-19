@@ -3,17 +3,6 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090612"><title>SolarTiers — PvP Rankings</title>
-<meta name="description" content="SolarTiers: Minecraft PvP tier list. Player rankings across 8 PvP modes.">
-<link rel="icon" href="solartiers.png">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="SolarTiers">
-<meta property="og:title" content="SolarTiers: Minecraft PvP Tier List">
-<meta property="og:description" content="Player rankings across 8 PvP modes. Find your tier and climb the leaderboard.">
-<meta property="og:url" content="https://janzzz8277-cyber.github.io/solartiersV3/">
-<meta property="og:image" content="https://janzzz8277-cyber.github.io/solartiersV3/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -1289,26 +1278,15 @@ function showPage(id){
  document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
 }
 
-/* ---- data ----
-   Order: the published players.json is the truth for everybody.
-   The admin's own browser copy is used only if it was saved in the last 10 minutes
-   (the time GitHub Pages needs to publish), or if players.json cannot be loaded. */
-const LOCAL_KEY="solartiers_players",LOCAL_TIME_KEY="solartiers_players_t",LOCAL_FRESH_MS=10*60*1000;
+/* ---- data ---- */
 async function load(){
- let local=null;try{local=JSON.parse(localStorage.getItem(LOCAL_KEY)||"null")}catch(e){}
- if(!Array.isArray(local))local=null;
- const savedAt=+localStorage.getItem(LOCAL_TIME_KEY)||0;
- if(local&&Date.now()-savedAt<LOCAL_FRESH_MS){players=local}
- else{
-  players=demo;
-  let loaded=false;
-  for(const u of ["./SolarTiers/data/players.json","./data/players.json"]){try{const r=await fetch(u,{cache:"no-store"});if(!r.ok)continue;const d=await r.json();const a=Array.isArray(d)?d:d.players;if(Array.isArray(a)){players=a;loaded=true;break}}catch(e){}}
-  if(!loaded&&local)players=local;
- }
+ let local=null;try{local=JSON.parse(localStorage.getItem("solartiers_players")||"null")}catch(e){}
+ if(Array.isArray(local)){players=local}
+ else{players=demo;for(const u of ["./data/players.json","./SolarTiers/data/players.json"]){try{const r=await fetch(u,{cache:"no-store"});if(!r.ok)continue;const d=await r.json();const a=Array.isArray(d)?d:d.players;if(Array.isArray(a)){players=a;break}}catch(e){}}}
  setLoginButton(isAdmin?"admin":"login");
  renderModes();render();
 }
-function persist(){try{localStorage.setItem(LOCAL_KEY,JSON.stringify(players));localStorage.setItem(LOCAL_TIME_KEY,String(Date.now()))}catch(e){}}
+function persist(){try{localStorage.setItem("solartiers_players",JSON.stringify(players))}catch(e){}}
 
 function openLoginModal(){
  if(isAdmin){openAdmin();return}
@@ -1369,7 +1347,7 @@ $("savePlayer").onclick=()=>{
 $("exportBtn").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({players},null,2)],{type:"application/json"}));a.download="players.json";a.click()};
 $("importBtn").onclick=()=>$("importFile").click();
 $("importFile").onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());players=Array.isArray(d)?d:d.players;persist();renderAdminList();render()}catch(x){alert("Invalid JSON file.")}e.target.value=""};
-$("resetBtn").onclick=()=>{if(confirm("Discard local changes and reload the published data?")){localStorage.removeItem(LOCAL_KEY);localStorage.removeItem(LOCAL_TIME_KEY);load().then(renderAdminList)}};
+$("resetBtn").onclick=()=>{if(confirm("Discard local changes and reload the published data?")){localStorage.removeItem("solartiers_players");load().then(renderAdminList)}};
 
 /* ---- wiring ---- */
 $("ctxCopyUuid").onclick=async()=>{
