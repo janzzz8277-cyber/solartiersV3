@@ -259,7 +259,11 @@ function retiredNote(el){
 const baseTip=showTierTooltipForEl;
 showTierTooltipForEl=el=>{baseTip(el);retiredNote(el)};
 const baseProfileTip=showProfileTierTooltipForEl;
-showProfileTierTooltipForEl=el=>{baseProfileTip(el);retiredNote(el)};
+showProfileTierTooltipForEl=el=>{
+  baseProfileTip(el);
+  retiredNote(el);
+  if(el.dataset.tierCode==="UR")$("tierTooltipTitle").textContent="-";
+};
 
 /* ---------- UR is shown as "-" ---------- */
 // lists and profile: pure CSS, so the page never shows "UR" first (same rule is in dash-head.html for the <head>)
