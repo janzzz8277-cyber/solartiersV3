@@ -1,5 +1,47 @@
 // SolarTiers: player compare, rank logos, phone polish, page titles
 (()=>{
+/* browser tab icon: runs first on purpose (favicon.png sits next to index.html) */
+try{
+  document.querySelectorAll('link[rel~="icon"],link[rel="apple-touch-icon"]').forEach(l=>l.remove());
+  ["icon","apple-touch-icon"].forEach(rel=>{
+    const l=document.createElement("link");
+    l.rel=rel;l.type="image/png";l.href="favicon.png?v=2";
+    document.head.appendChild(l);
+  });
+}catch(e){}
+
+/* ===== BLACK + PURPLE THEME (cyberx style): dark purple surfaces become near-black, purple stays for borders and accents ===== */
+(()=>{
+  const HEX=/#([0-9a-fA-F]{8}|[0-9a-fA-F]{6})(?![0-9a-fA-F])/g;
+  const DECL=/((?:^|[;{\s])(?:background[\w-]*|--[\w-]+)\s*:)([^;{}]*)/g;
+  const blackify=m=>{
+    const h=m.slice(1),a=h.slice(6);
+    const r=parseInt(h.slice(0,2),16)/255,g=parseInt(h.slice(2,4),16)/255,b=parseInt(h.slice(4,6),16)/255;
+    const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;
+    if(!d||l>.30)return m;
+    const s=d/(1-Math.abs(2*l-1));
+    let hue=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;
+    hue=(hue*60+360)%360;
+    if(hue<235||hue>335||s<.2)return m;
+    const k=l/.30,nl=l*(.5+k*.4),ns=s*(.3+k*.5);
+    const c=(1-Math.abs(2*nl-1))*ns,x=c*(1-Math.abs((hue/60)%2-1)),o=nl-c/2;
+    const [rr,gg,bb]=hue<240?[0,x,c]:hue<300?[x,0,c]:[c,0,x];
+    return "#"+[rr+o,gg+o,bb+o].map(v=>Math.round(Math.max(0,Math.min(1,v))*255).toString(16).padStart(2,"0")).join("")+a;
+  };
+  const themed=el=>{
+    if(el.dataset.bk)return;
+    const css=el.textContent;
+    const out=css.replace(DECL,(all,pre,val)=>pre+val.replace(HEX,blackify));
+    el.dataset.bk="1";
+    if(out!==css)el.textContent=out;
+  };
+  const sweep=()=>document.querySelectorAll("style").forEach(themed);
+  try{
+    sweep();
+    new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>n.tagName==="STYLE"&&themed(n)))).observe(document.head,{childList:true});
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content","#050507");
+  }catch(e){}
+})();
 const q=(s,r=document)=>r.querySelector(s);
 const all=(s,r=document)=>[...r.querySelectorAll(s)];
 const EASE="cubic-bezier(.22,1,.36,1)";
@@ -321,9 +363,23 @@ document.head.appendChild(Object.assign(document.createElement("style"),{textCon
   let t;addEventListener("resize",()=>{clearTimeout(t);t=setTimeout(check,400)});
 })();
 
-/* ---------- browser tab icon (favicon.png in the project folder) ---------- */
-all('link[rel~="icon"],link[rel="apple-touch-icon"]').forEach(l=>l.remove());
-["icon","apple-touch-icon"].forEach(rel=>document.head.appendChild(Object.assign(document.createElement("link"),{rel,type:"image/png",href:"favicon.png?v=1"})));
+/* ---------- search box (cyberx style): near-black, thin neutral border, outline magnifier, bold placeholder ---------- */
+document.head.appendChild(Object.assign(document.createElement("style"),{textContent:`
+.search-wrap .search{background:#0e0c10;border:1px solid #2b2830;border-radius:12px;padding:12px 16px 12px 44px;font-size:15px;font-weight:700;color:#e9e6ee;letter-spacing:.1px}
+.search-wrap .search::placeholder{color:#8d8993;font-weight:700;opacity:1}
+.search-wrap .search:focus{background:#100e13;border-color:#7e47c7;box-shadow:0 0 0 3px #a855f722}
+.search-wrap .search-icon{display:none}
+.search-wrap:before{content:"";position:absolute;z-index:1;left:15px;top:50%;width:17px;height:17px;transform:translateY(-50%);pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a29ea8' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") center/contain no-repeat}
+.search-wrap:focus-within:before{filter:brightness(1.35)}
+`}));
+
+/* ---------- no tilt / scale on the mode logos (Best in each mode, Supported PvP modes) ---------- */
+document.head.appendChild(Object.assign(document.createElement("style"),{textContent:`
+.champ:hover .m,.champ:hover .m img,.champ:hover img.h,
+.home-mode-btn:hover .m-ico,.home-mode-btn:hover .m-ico img,.home-mode-btn:hover img{
+  transform:none!important;rotate:none!important;scale:none!important;animation:none!important
+}
+`}));
 
 /* ---------- page titles ---------- */
 const titles={home:"SolarTiers — Minecraft PvP Tier List & Rankings",tiers:"Tiers — SolarTiers",discord:"Discord — SolarTiers"};
