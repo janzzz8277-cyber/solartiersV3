@@ -325,43 +325,20 @@ renderOverall=list=>{
 };
 render();
 
-/* ---------- solar system on phones (fallback when the hero one is not visible) ---------- */
+/* ---------- hero solar system (animations.js): show it under the text on phones, never hide it ---------- */
 document.head.appendChild(Object.assign(document.createElement("style"),{textContent:`
-.my-orbit{--s:min(300px,76vw);display:none;position:relative;z-index:2;width:var(--s);height:var(--s);margin:4px auto 34px;flex:none}
-.my-orbit .glow{position:absolute;inset:-6%;border-radius:50%;background:radial-gradient(circle,#a855f733,transparent 68%);pointer-events:none}
-.my-orbit .ring{position:absolute;inset:7%;border-radius:50%;border:1px dashed #b78cff55;animation:myOrbit 46s linear infinite}
-.my-orbit .sun{position:absolute;left:50%;top:50%;width:calc(var(--s)*.3);height:calc(var(--s)*.3);margin:calc(var(--s)*-.15) 0 0 calc(var(--s)*-.15);border-radius:50%;background:radial-gradient(circle at 50% 45%,#fffbd0 0,#ffe45c 38%,#f6b414 66%,#c084fc 100%);box-shadow:0 0 34px #facc1599,0 0 90px #a855f78c;animation:mySun 4.5s ease-in-out infinite}
-.my-orbit .pl{position:absolute;left:50%;top:50%;width:42px;height:42px;margin:-21px 0 0 -21px;transform:rotate(var(--a)) translateY(calc(var(--s)*-.43))}
-.my-orbit .pl span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#12091f;border:1px solid #8b5cf6aa;box-shadow:0 0 14px #a855f744;transform:rotate(calc(var(--a)*-1));animation:myOrbitRev 46s linear infinite}
-.my-orbit .pl img,.my-orbit .pl svg{width:22px;height:22px;object-fit:contain}
-@keyframes myOrbit{to{rotate:360deg}}
-@keyframes myOrbitRev{to{rotate:-360deg}}
-@keyframes mySun{50%{scale:1.07}}
-@media(max-width:900px){
- .my-orbit{display:block}
- .home-page.has-orbit{flex-direction:column;align-items:stretch;min-height:0}
- .home-page.has-orbit .visual-copy{padding-bottom:6px}
+@media(max-width:1000px){
+ .home-page{flex-direction:column;align-items:stretch}
+ .home-page .orbit{display:block!important;position:relative;right:auto;top:auto;margin:0 auto 34px;flex:none;z-index:2}
+ .home-page .visual-copy{padding-bottom:20px}
+ .fx-slide{display:none!important}   /* the sliding menu frame was the white rectangle that got stuck on phones */
 }
-@media(prefers-reduced-motion:reduce){.my-orbit .ring,.my-orbit .pl span,.my-orbit .sun{animation:none}}
 `}));
-(()=>{
-  const hero=q(".home-page");
-  if(!hero)return;
-  let mine=null;
-  const cls=e=>typeof e.className==="string"?e.className:(e.className?.baseVal||"");
-  const theirs=()=>all("*",hero).some(e=>!e.closest(".my-orbit")&&/orbit|solar|system|planet|\bsun\b/i.test(cls(e))&&e.offsetWidth>80&&e.offsetHeight>80);
-  const check=()=>{
-    if(mine||innerWidth>900||!hero.offsetWidth||theirs())return;
-    mine=document.createElement("div");
-    mine.className="my-orbit";
-    mine.setAttribute("aria-hidden","true");
-    mine.innerHTML=`<div class="glow"></div><div class="ring">${gm.map((m,i)=>`<div class="pl" style="--a:${i*360/gm.length}deg"><span>${icon(m)}</span></div>`).join("")}</div><div class="sun"></div>`;
-    hero.append(mine);
-    hero.classList.add("has-orbit");
-  };
-  setTimeout(check,1500);
-  let t;addEventListener("resize",()=>{clearTimeout(t);t=setTimeout(check,400)});
-})();
+// safety: a sliding frame is never allowed to stay on the page
+setInterval(()=>all(".fx-slide").forEach(g=>{
+  const born=+g.dataset.born||0;
+  if(!born)g.dataset.born=Date.now();else if(Date.now()-born>1400)g.remove();
+}),700);
 
 /* ---------- search box (cyberx style): near-black, thin neutral border, outline magnifier, bold placeholder ---------- */
 document.head.appendChild(Object.assign(document.createElement("style"),{textContent:`
@@ -379,6 +356,29 @@ document.head.appendChild(Object.assign(document.createElement("style"),{textCon
 .home-mode-btn:hover .m-ico,.home-mode-btn:hover .m-ico img,.home-mode-btn:hover img{
   transform:none!important;rotate:none!important;scale:none!important;animation:none!important
 }
+`}));
+
+/* ---------- touch screens: no white tap flash, no stuck hover, no double-tap delay ---------- */
+document.head.appendChild(Object.assign(document.createElement("style"),{textContent:`
+*{-webkit-tap-highlight-color:transparent}
+a,button,select,label,[data-page],[data-jump-mode],[data-player],.step,.champ,.overall-card,.pcard,.rest-row,.home-card,.fq-q,.rchip{touch-action:manipulation;-webkit-touch-callout:none}
+button,.nav,.nav *,.links,.links *,.home-mode-btn,.champ,.step,.rest-row,.overall-card,.pcard,.fq-q{-webkit-user-select:none;user-select:none}
+button:focus:not(:focus-visible),a:focus:not(:focus-visible),[tabindex]:focus:not(:focus-visible){outline:none}
+@media(hover:none){
+ .btn:hover,.links button:hover,.nav button:hover,.home-mode-btn:hover,.home-card:hover,.champ:hover,.step:hover,.rest-row:hover,
+ .overall-card:hover,.pcard:hover,.podium:hover,.fq:hover,.rchip:hover,.dcf-card:hover{
+  transform:none!important;translate:none!important;scale:none!important
+ }
+}
+`}));
+
+/* ---------- Discord page on phones: the info card always sits under the text, never a see-through box over it ---------- */
+document.head.appendChild(Object.assign(document.createElement("style"),{textContent:`
+@media(max-width:1000px){
+ .discord-page{display:flex!important;flex-direction:column!important;align-items:stretch!important}
+ .dc-card{position:relative!important;inset:auto!important;right:auto!important;left:auto!important;top:auto!important;bottom:auto!important;translate:none!important;transform:none!important;width:auto!important;max-width:none!important;margin:6px 22px 30px!important;opacity:1!important;animation:none!important}
+}
+@media(max-width:480px){.dc-card{margin:6px 14px 24px!important}}
 `}));
 
 /* ---------- page titles ---------- */
