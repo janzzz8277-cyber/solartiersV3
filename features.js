@@ -381,6 +381,26 @@ document.head.appendChild(Object.assign(document.createElement("style"),{textCon
 @media(max-width:480px){.dc-card{margin:6px 14px 24px!important}}
 `}));
 
+/* ---------- TOP PLAYERS: only the top 3, no list of places 4-8 ---------- */
+document.head.appendChild(Object.assign(document.createElement("style"),{textContent:`
+.podium .rest{display:none!important}
+`}));
+
+/* ---------- UR: colored ring + label per mode ---------- */
+document.head.appendChild(Object.assign(document.createElement("style"),{textContent:`
+.overall-mode[data-mode-name="Sword"][data-tier-code="UR"]{--urc:#38bdf8}
+.overall-mode[data-mode-name="Axe"][data-tier-code="UR"]{--urc:#fb923c}
+.overall-mode[data-mode-name="UHC"][data-tier-code="UR"]{--urc:#f43f5e}
+.overall-mode[data-mode-name="Pot"][data-tier-code="UR"]{--urc:#e879f9}
+.overall-mode[data-mode-name="NethOP"][data-tier-code="UR"]{--urc:#a3e635}
+.overall-mode[data-mode-name="SMP"][data-tier-code="UR"]{--urc:#2dd4bf}
+.overall-mode[data-mode-name="Mace"][data-tier-code="UR"]{--urc:#facc15}
+.overall-mode[data-mode-name="Vanilla"][data-tier-code="UR"]{--urc:#60a5fa}
+.overall-mode[data-tier-code="UR"] .overall-mode-icon{border-color:var(--urc)!important;background:color-mix(in srgb,var(--urc) 14%,#0e0a16)!important;box-shadow:0 0 12px color-mix(in srgb,var(--urc) 38%,transparent)!important}
+.overall-mode[data-tier-code="UR"] .overall-mode-icon img{filter:none!important;opacity:1!important}
+.overall-mode[data-tier-code="UR"] .overall-mode-tier{color:var(--urc)!important}
+`}));
+
 /* ---------- page titles ---------- */
 const titles={home:"SolarTiers — Minecraft PvP Tier List & Rankings",tiers:"Tiers — SolarTiers",discord:"Discord — SolarTiers"};
 const baseShow=showPage;

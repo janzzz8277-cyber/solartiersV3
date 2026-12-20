@@ -231,7 +231,7 @@ async function makeCard(name){
     const img=await loadImg(`${m.toLowerCase()}.png`)||await loadImg(`icons/${m.toLowerCase()}.png`);
     if(img)g.drawImage(img,x-19,y-19,38,38);
     g.textAlign="center";
-    g.fillStyle=color;g.font="900 22px Inter, Arial";g.fillText((retired?"R":"")+t,x,y+62);
+    g.fillStyle=color;g.font="900 22px Inter, Arial";g.fillText(t==="UR"?"-":(retired?"R":"")+t,x,y+62);
     g.fillStyle="#9b88ba";g.font="700 15px Inter, Arial";g.fillText(m,x,y+84);
     g.textAlign="left";
   }
@@ -260,4 +260,30 @@ const baseTip=showTierTooltipForEl;
 showTierTooltipForEl=el=>{baseTip(el);retiredNote(el)};
 const baseProfileTip=showProfileTierTooltipForEl;
 showProfileTierTooltipForEl=el=>{baseProfileTip(el);retiredNote(el)};
+
+/* ---------- UR is shown as "-" ---------- */
+// lists and profile: pure CSS, so the page never shows "UR" first (same rule is in dash-head.html for the <head>)
+document.head.appendChild(Object.assign(document.createElement("style"),{textContent:`
+.overall-mode-tier.ur,.profile-tier-code.ur{position:relative;-webkit-text-fill-color:transparent}
+.overall-mode-tier.ur:after,.profile-tier-code.ur:after{content:"-";position:absolute;inset:0;text-align:center;-webkit-text-fill-color:currentcolor}
+
+/* UR: no color on the mode logo, ring or label */
+body .overall-mode[data-tier-code="UR"] .overall-mode-icon{border-color:#3a3442!important;background:#0e0c12!important;box-shadow:none!important}
+body .overall-mode[data-tier-code="UR"] .overall-mode-icon img{filter:grayscale(1) brightness(.8)!important;opacity:.7!important}
+body .overall-mode[data-tier-code="UR"] .overall-mode-tier{color:#8d8993!important}
+body .profile-tier-item[data-tier-code="UR"] .profile-tier-circle{border-color:#3a3442!important;box-shadow:none!important}
+body .profile-tier-item[data-tier-code="UR"] .profile-tier-circle img{filter:grayscale(1) brightness(.8)!important;opacity:.7}
+body .profile-tier-item[data-tier-code="UR"] .profile-tier-code{color:#8d8993!important}
+`}));
+// compare window and admin dropdowns are created later: change them in the same instant they appear
+function dashUR(){
+  all(".cmp-row .t").forEach(el=>{
+    if(el.textContent==="UR")el.textContent="-";
+  });
+  all("#tierSelects option").forEach(o=>{
+    if(o.textContent==="UR"){o.value="UR";o.textContent="-"}
+  });
+}
+new MutationObserver(dashUR).observe(document.body,{childList:true,subtree:true});
+dashUR();
 })();
