@@ -107,10 +107,19 @@ openProfile=name=>{
 document.head.appendChild(Object.assign(document.createElement("style"),{textContent:`
 .profile-actions{display:flex;gap:10px;margin-top:18px}
 .profile-actions .btn{flex:1;font-size:13px}
+.dl-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px}
+.dl-icon{width:18px;height:18px;object-fit:contain;display:block;filter:brightness(0) invert(1)}
 `}));
 const actions=Object.assign(document.createElement("div"),{className:"profile-actions"});
-actions.innerHTML='<button class="btn" type="button" id="pCard">⬇ Download card</button>';
+actions.innerHTML='<button class="btn dl-btn" type="button" id="pCard"></button>';
 q(".profile-card-box").append(actions);
+function setDl(btn,text){
+  btn.textContent="";
+  const img=Object.assign(new Image(),{className:"dl-icon",alt:"",src:"download.png"});
+  img.onerror=()=>img.replaceWith(document.createTextNode("⬇"));
+  btn.append(img,Object.assign(document.createElement("span"),{textContent:text}));
+}
+setDl($("pCard"),"Download card");
 let current="";
 
 const keepLink=openProfile;
@@ -231,7 +240,7 @@ async function makeCard(name){
 }
 $("pCard").onclick=async()=>{
   const btn=$("pCard");
-  btn.disabled=true;btn.textContent="Creating...";
+  btn.disabled=true;setDl(btn,"Creating...");
   try{
     const canvas=await makeCard(current);
     const blob=await new Promise(done=>canvas.toBlob(done,"image/png"));
@@ -239,7 +248,7 @@ $("pCard").onclick=async()=>{
     a.click();
     setTimeout(()=>URL.revokeObjectURL(a.href),4000);
   }catch(e){showToast("Could not create the card")}
-  btn.disabled=false;btn.textContent="⬇ Download card";
+  btn.disabled=false;setDl(btn,"Download card");
 };
 
 /* ---------- tooltip: say Retired ---------- */
