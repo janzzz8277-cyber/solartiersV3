@@ -5,7 +5,7 @@
       "region": "EU",
       "rankings": {
         "Sword": "LT3",
-        "Axe": "HT4",
+        "Axe": "UR",
         "UHC": "UR",
         "Pot": "LT3",
         "NethOP": "HT4",
@@ -183,6 +183,20 @@
       "region": "EU",
       "rankings": {
         "Sword": "HT5",
+        "Axe": "UR",
+        "UHC": "UR",
+        "Pot": "UR",
+        "NethOP": "UR",
+        "SMP": "UR",
+        "Mace": "UR",
+        "Vanilla": "UR"
+      }
+    },
+    {
+      "username": "_ZeyroFX_",
+      "region": "EU",
+      "rankings": {
+        "Sword": "LT5",
         "Axe": "UR",
         "UHC": "UR",
         "Pot": "UR",
