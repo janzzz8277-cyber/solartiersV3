@@ -506,34 +506,15 @@ document.addEventListener("pointermove",hm,{passive:true});
 
 /* ---------- profile popup: no jumbled logos + Copy profile link gives a Discord-embed link ---------- */
 try{
-document.head.appendChild(Object.assign(document.createElement("style"),{textContent:`
-.modal .box{transition:opacity .16s ease}
-.modal.pm-wait .box{opacity:0!important}
-`}));
-/* 1) load every icon once, up front, so the popup never shows half-loaded logos */
-const warm=()=>{const seen=new Set();all("img").forEach(i=>{const u=i.currentSrc||i.src;if(!u||seen.has(u)||/^(data|blob):/.test(u))return;try{if(new URL(u,location.href).origin!==location.origin)return}catch(e){return}seen.add(u);const im=new Image();im.decoding="sync";im.src=u})};
-setTimeout(warm,300);setTimeout(warm,2000);
-/* 2) when a popup opens, keep it invisible until its own icons are ready (max 0.8s) */
-const settle=m=>{
-  m.classList.add("pm-wait");
-  let done=false;
-  const go=()=>{if(done)return;done=true;requestAnimationFrame(()=>requestAnimationFrame(()=>m.classList.remove("pm-wait")))};
-  setTimeout(go,800);
-  const pend=[...m.querySelectorAll("img")].filter(i=>{try{return new URL(i.src,location.href).origin===location.origin&&!i.complete}catch(e){return false}});
-  if(!pend.length)return go();
-  Promise.all(pend.map(i=>new Promise(r=>{i.addEventListener("load",r,{once:true});i.addEventListener("error",r,{once:true})}))).then(go);
-};
-all(".modal").forEach(m=>{
-  let was=m.classList.contains("open");
-  new MutationObserver(()=>{const now=m.classList.contains("open");if(now&&!was)settle(m);was=now}).observe(m,{attributes:true,attributeFilter:["class"]});
-});
 /* 3) Copy profile link -> .../p/<Name>/ (that page carries the Discord embed: title, points, rank, skin) */
 const shareBase=location.origin+location.pathname.replace(/[^/]*$/,"");
 const shareUrl=n=>shareBase+"p/"+encodeURIComponent(n)+"/";
 const copyText=async t=>{try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(x){}a.remove()}};
 document.addEventListener("click",e=>{
   const b=e.target.closest?.("button,a");
-  if(!b||!/copy profile link/i.test(b.textContent))return;
+  if(!b)return;
+  window.__tagTips&&window.__tagTips();
+  if(!/copy profile link/i.test(b.textContent)&&b.dataset.tip!=="Copy profile link")return;
   const m=b.closest(".modal");if(!m)return;
   const names=new Map(players.map(p=>[p.username,p.username]));
   let name=null;
@@ -543,8 +524,9 @@ document.addEventListener("click",e=>{
   if(!name)return; // unknown player: let the original button do its thing
   e.preventDefault();e.stopImmediatePropagation();
   copyText(shareUrl(name));
-  const w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT);let tn;
-  while((tn=w.nextNode())){if(/copy profile link/i.test(tn.data)){const old=tn.data;tn.data=tn.data.replace(/copy profile link/i,"Link copied!");setTimeout(()=>{tn.data=old},1500);break}}
+  const w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT);let tn,did=false;
+  while((tn=w.nextNode())){if(/copy profile link/i.test(tn.data)){const old=tn.data;tn.data=tn.data.replace(/copy profile link/i,"Link copied!");setTimeout(()=>{tn.data=old},1500);did=true;break}}
+  if(!did){const old=b.dataset.tip;b.dataset.tip="Link copied!";window.__showTip&&window.__showTip(b);setTimeout(()=>{b.dataset.tip=old;window.__hideTip&&window.__hideTip()},1500)}
 },true);
 }catch(e){}
 
@@ -567,6 +549,81 @@ const wait=setInterval(()=>{
   if(typeof players!=="undefined"&&players.length){clearInterval(wait);goHash()}
 },150);
 addEventListener("hashchange",goHash);
+}catch(e){}
+
+/* ---------- profile popup: Download / Copy link / Close become three round icon buttons (top right) ---------- */
+try{
+document.head.appendChild(Object.assign(document.createElement("style"),{textContent:`
+#modal .pc-actions{position:absolute;top:16px;right:16px;display:flex;gap:8px;z-index:3}
+#modal .pc-actions>button{position:static!important;width:38px;height:38px;min-width:0;padding:0!important;margin:0!important;border-radius:50%!important;display:grid!important;place-items:center;background:#ffffff14!important;border:1px solid #ffffff1f!important;color:#ffffffc7!important;font-size:0!important;cursor:pointer;transition:background-color .25s,color .25s,transform .25s}
+#modal .pc-actions>button:hover{background:#ffffff2b!important;color:#fff!important;transform:scale(1.07)!important}
+#modal .pc-actions>button:active{transform:scale(.94)!important}
+#modal .pc-actions svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block;pointer-events:none}
+@media(max-width:480px){#modal .profile-card-box{padding-top:68px}}
+`}));
+const SV={
+  dl:'<svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>',
+  link:'<svg viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>',
+  x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>'
+};
+const iconize=()=>{
+  const box=q("#modal .profile-card-box");if(!box)return;
+  const find=re=>all("button,a",box).find(b=>!b.dataset.pcIcon&&re.test(b.textContent));
+  const dl=find(/download card/i),lk=find(/copy profile link/i),close=q("#close",box);
+  let bar=q(".pc-actions",box);
+  if(!bar&&!dl&&!lk)return;
+  if(!bar){bar=document.createElement("div");bar.className="pc-actions";box.prepend(bar)}
+  const homes=[dl,lk].filter(Boolean).map(b=>b.parentElement);
+  const put=(b,tip,svg)=>{
+    if(!b)return;
+    if(!b.dataset.pcIcon){b.dataset.pcIcon="1";b.innerHTML=svg;b.dataset.tip=tip;b.setAttribute("aria-label",tip);b.removeAttribute("title")}
+    if(b.parentElement!==bar){all("[data-tip]",bar).forEach(x=>{if(x!==b&&x.dataset.tip===tip)x.remove()});bar.appendChild(b)}   // popup rebuilt its buttons: drop the old copy
+  };
+  put(dl,"Download card",SV.dl);
+  put(lk,"Copy profile link",SV.link);
+  put(close,"Close",SV.x);
+  if(close&&bar.lastElementChild!==close)bar.appendChild(close);   // close always last
+  homes.forEach(h=>{if(h&&h!==bar&&!h.children.length&&!h.textContent.trim())h.style.display="none"});
+};
+const pm=q("#modal");
+if(pm){new MutationObserver(iconize).observe(pm,{childList:true,subtree:true});iconize()}
+}catch(e){}
+
+/* ---------- tooltips on the round icon buttons in popups (download / copy link / close) ---------- */
+try{
+document.head.appendChild(Object.assign(document.createElement("style"),{textContent:`
+#btnTip{position:fixed;z-index:100000;background:#0e0c10;color:#fff;border:1px solid #3a2a55;border-radius:8px;padding:6px 11px;font-size:12px;font-weight:800;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .12s;box-shadow:0 8px 24px #000a}
+#btnTip.on{opacity:1}
+`}));
+const bt=document.createElement("div");bt.id="btnTip";document.body.appendChild(bt);
+const showTip=el=>{const t=el.dataset.tip;if(!t)return;bt.textContent=t;bt.classList.add("on");const r=el.getBoundingClientRect(),w=bt.offsetWidth;bt.style.top=(r.bottom+8)+"px";bt.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+"px"};
+const hideTip=()=>bt.classList.remove("on");
+window.__showTip=showTip;window.__hideTip=hideTip;
+const LABELS=[[/clos|✕|×|dismiss/,"Close"],[/download|save|export/,"Download card"],[/link|copy|share/,"Copy profile link"]];
+const DEFS=["Download card","Copy profile link","Close"];
+const sig=b=>[b.id,b.className,b.getAttribute("aria-label"),b.dataset.action,b.textContent,...[...b.querySelectorAll("img,svg,use")].map(x=>x.getAttribute("src")||x.getAttribute("href")||String(x.getAttribute("class")||""))].join(" ").toLowerCase();
+const tag=()=>{
+  const groups=new Map();
+  all(".modal button").forEach(b=>{
+    if(b.dataset.tip)return;
+    const txt=b.textContent.trim();
+    if(txt&&!/^[✕×xX]$/.test(txt))return;            // buttons that already have a text label need no tooltip
+    if(!groups.has(b.parentElement))groups.set(b.parentElement,[]);
+    groups.get(b.parentElement).push(b);
+  });
+  groups.forEach(list=>{
+    const found=list.map(b=>{const t=b.getAttribute("title");if(t)return t;const hit=LABELS.find(([re])=>re.test(sig(b)));return hit?hit[1]:null});
+    if(list.length===3){const used=new Set(found.filter(Boolean));const rest=DEFS.filter(d=>!used.has(d));found.forEach((f,i)=>{if(!f)found[i]=rest.shift()})}   // same order as the buttons on screen
+    list.forEach((b,i)=>{if(!found[i])return;b.dataset.tip=found[i];b.setAttribute("aria-label",found[i]);b.removeAttribute("title")});
+  });
+};
+window.__tagTips=tag;
+document.addEventListener("mouseover",e=>{const b=e.target.closest&&e.target.closest("[data-tip]");if(b)showTip(b)});
+document.addEventListener("mouseout",e=>{if(e.target.closest&&e.target.closest("[data-tip]"))hideTip()});
+document.addEventListener("click",()=>setTimeout(()=>{if(bt.textContent!=="Link copied!")hideTip()},0),true);
+let raf=0;
+new MutationObserver(()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;tag()})}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});
+tag();
 }catch(e){}
 
 /* ---------- page titles ---------- */

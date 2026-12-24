@@ -38,7 +38,7 @@ for(const p of players){
 
   const title=`${name} | ${score(p)} PTS | #${rankOf.get(name)}`;
   const desc=`View ${name}'s tiers on SolarTiers.`;
-  const image=`https://mc-heads.net/body/${encodeURIComponent(p.uuid||name)}/256`;
+  const image=`https://render.crafty.gg/3d/bust/${encodeURIComponent(p.uuid||name)}`;
   const pageUrl=`${SITE}/p/${encodeURIComponent(name)}/`;
   const target=`${SITE}/#${encodeURIComponent(name)}`;
 

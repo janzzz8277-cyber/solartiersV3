@@ -907,7 +907,8 @@ const regColor={NA:"#ef4444",EU:"#22c55e",AS:"#A855F7",SA:"#f59e0b",OCE:"#22d3ee
 const c2r={US:"NA",CA:"NA",MX:"NA",GB:"EU",DE:"EU",FR:"EU",PL:"EU",NL:"EU",ES:"EU",IT:"EU",GE:"EU",RU:"EU",UA:"EU",TR:"EU",BR:"SA",AU:"OCE"};
 const regionOf=p=>regions.includes(p.region)?p.region:(c2r[p.country]||"Other");
 const regBadge=r=>`<span class="reg" style="--rc:${regColor[r]}">${r}</span>`;
-function icon(mode){const f=mode.toLowerCase();return `<img src="${f}.png" alt="" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='icons/${f}.png'}else{this.replaceWith(document.createTextNode('${emoji[mode]}'))}">`}
+function icon(mode){const f=mode.toLowerCase();return `<img src="${f}.png" alt="" width="28" height="28" decoding="sync" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='icons/${f}.png'}else{this.replaceWith(document.createTextNode('${emoji[mode]}'))}">`}
+["overall","sword","axe","uhc","pot","nethop","smp","mace","vanilla"].forEach(f=>{const i=new Image();i.src=f+".png"});   // load icons once, before any popup needs them
 function syncModalScrollLock(){
  const anyOpen=document.querySelector(".modal.open")!==null;
  document.documentElement.classList.toggle("modal-open",anyOpen);
@@ -1240,8 +1241,12 @@ function openProfile(name){
  const [minTitlePts,titleName]=titleEntryFor(totalPts);
 
  $("profileAvatarRing").style.setProperty("--avatar-ring",ringCol);
- $("profileSkin").onerror=()=>fallback($("profileSkin"),name);
- $("profileSkin").src=bust(name);
+ const sk=$("profileSkin");
+ sk.style.transition="opacity .2s";sk.style.opacity="0";
+ sk.onload=()=>{sk.style.opacity="1"};
+ sk.onerror=()=>fallback(sk,name);
+ sk.src=bust(name);
+ if(sk.complete&&sk.naturalWidth)sk.style.opacity="1";
  $("profileName").textContent=name;
  $("profileTitlePill").dataset.titleName=titleName;
  $("profileTitlePill").dataset.titlePts=String(minTitlePts);
@@ -1263,7 +1268,14 @@ function openProfile(name){
   </div>`;
  }).join("");
  bindProfileTierTooltips();
- openM("modal");
+ const pending=[...document.querySelectorAll("#profileGrid img,#profilePosMode img")].filter(i=>!i.complete);
+ let shown=false;
+ const show=()=>{if(shown)return;shown=true;openM("modal")};
+ if(!pending.length)show();
+ else{
+  setTimeout(show,500);
+  Promise.all(pending.map(i=>new Promise(r=>{i.addEventListener("load",r,{once:true});i.addEventListener("error",r,{once:true})}))).then(()=>requestAnimationFrame(show));
+ }
 }
 function showPage(id){
  hideTierTooltip();
@@ -1421,5 +1433,5 @@ renderHomeModes();showPage("home");selectMode("Overall");buildTierSelects();load
 <script src="faq.js"></script>
 <script src="mobile-menu.js"></script>
 <script src="home-layout.js"></script>
-<script src="make-player-pages.js"></script>
+<script src="patch.js?v=9"></script>
 </body></html>
