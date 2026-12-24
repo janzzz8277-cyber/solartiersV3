@@ -109,9 +109,10 @@ document.head.appendChild(Object.assign(document.createElement("style"),{textCon
 .profile-actions .btn{flex:1;font-size:13px}
 .dl-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px}
 .dl-icon{width:18px;height:18px;object-fit:contain;display:block;filter:brightness(0) invert(1)}
+@media(max-width:460px){.profile-actions{flex-direction:column}}
 `}));
 const actions=Object.assign(document.createElement("div"),{className:"profile-actions"});
-actions.innerHTML='<button class="btn dl-btn" type="button" id="pCard"></button>';
+actions.innerHTML='<button class="btn dl-btn" type="button" id="pCard"></button><button class="btn dl-btn" type="button" id="pLink"></button>';
 q(".profile-card-box").append(actions);
 function setDl(btn,text){
   btn.textContent="";
@@ -120,6 +121,9 @@ function setDl(btn,text){
   btn.append(img,Object.assign(document.createElement("span"),{textContent:text}));
 }
 setDl($("pCard"),"Download card");
+const LINK_SVG='<svg class="dl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.7-1.7"/></svg>';
+$("pLink").insertAdjacentHTML("beforeend",LINK_SVG);
+$("pLink").append(Object.assign(document.createElement("span"),{textContent:"Copy profile link"}));
 let current="";
 
 const keepLink=openProfile;
@@ -238,6 +242,22 @@ async function makeCard(name){
   g.fillStyle="#5d4d7a";g.font="700 14px Inter, Arial";g.textAlign="right";g.fillText(location.host||"solartiers",W-52,H-30);g.textAlign="left";
   return c;
 }
+// folder of the current page, e.g. https://name.github.io/solartiersV3/
+const siteBase=()=>location.href.split("#")[0].split("?")[0].replace(/[^/]*$/,"");
+$("pLink").onclick=async()=>{
+  if(!current)return;
+  const base=siteBase(),enc=encodeURIComponent(current);
+  const pretty=`${base}p/${enc}/`;           // page with the preview card (made by GitHub Actions)
+  let url=`${base}#${enc}`,preview=false;     // plain link, always works
+  try{
+    const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),2500);
+    const r=await fetch(pretty,{method:"HEAD",cache:"no-store",signal:stop.signal});
+    clearTimeout(timer);
+    if(r.ok){url=pretty;preview=true}
+  }catch(e){}
+  const ok=await copyToClipboard(url);
+  showToast(!ok?"Could not copy the link":preview?"Profile link copied":"Link copied (preview card is not ready yet)");
+};
 $("pCard").onclick=async()=>{
   const btn=$("pCard");
   btn.disabled=true;setDl(btn,"Creating...");

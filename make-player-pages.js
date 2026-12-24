@@ -1,0 +1,77 @@
+// SolarTiers: makes one small page per player, so a shared link shows a preview card
+// (title, points, rank and the player's picture) in Discord and other apps.
+//
+// Reads  SolarTiers/data/players.json
+// Writes p/<Username>/index.html   (the folder p/ is rebuilt every time)
+//
+// Run by GitHub Actions (see .github/workflows/player-pages.yml). No packages needed.
+const fs=require("fs");
+const path=require("path");
+
+const DATA=process.env.PLAYERS_FILE||"SolarTiers/data/players.json";
+const OUT=process.env.OUT_DIR||"p";
+const SITE=(process.env.SITE_URL||(()=>{
+  const [owner,repo]=(process.env.GITHUB_REPOSITORY||"owner/repo").split("/");
+  return `https://${owner.toLowerCase()}.github.io/${repo}`;
+})()).replace(/\/+$/,"");
+
+// same point table as the site
+const PTS={HT1:60,LT1:45,HT2:30,LT2:20,HT3:10,LT3:6,HT4:4,LT4:3,HT5:2,LT5:1,UR:0};
+const score=p=>Object.values(p.rankings||{}).reduce((a,t)=>a+(PTS[t]||0),0);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const raw=JSON.parse(fs.readFileSync(DATA,"utf8"));
+const players=Array.isArray(raw)?raw:raw.players;
+if(!Array.isArray(players))throw new Error("players.json has no players list");
+
+const ranked=[...players].sort((a,b)=>score(b)-score(a));
+const rankOf=new Map(ranked.map((p,i)=>[p.username,i+1]));
+
+fs.rmSync(OUT,{recursive:true,force:true});
+fs.mkdirSync(OUT,{recursive:true});
+
+let made=0,skipped=[];
+for(const p of players){
+  const name=String(p.username||"");
+  if(!/^[A-Za-z0-9_.-]{1,32}$/.test(name)){skipped.push(name);continue}   // unusual names: no page, the site falls back to a plain link
+
+  const title=`${name} | ${score(p)} PTS | #${rankOf.get(name)}`;
+  const desc=`View ${name}'s tiers on SolarTiers.`;
+  const image=`https://mc-heads.net/body/${encodeURIComponent(p.uuid||name)}/256`;
+  const pageUrl=`${SITE}/p/${encodeURIComponent(name)}/`;
+  const target=`${SITE}/#${encodeURIComponent(name)}`;
+
+  const html=`<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#A855F7">
+<meta name="description" content="${esc(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SolarTiers">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${esc(pageUrl)}">
+<meta property="og:image" content="${esc(image)}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="${esc(image)}">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#07050c;color:#faf5ff;font:16px system-ui,sans-serif}a{color:#c084fc}</style>
+</head>
+<body>
+<p>Opening <a href="${esc(target)}">${esc(name)}'s profile</a>...</p>
+<script>location.replace(${JSON.stringify(target)})</script>
+</body>
+</html>
+`;
+  const dir=path.join(OUT,name);
+  fs.mkdirSync(dir,{recursive:true});
+  fs.writeFileSync(path.join(dir,"index.html"),html);
+  made++;
+}
+console.log(`Made ${made} player pages in ${OUT}/ for ${SITE}`);
+if(skipped.length)console.log("Skipped (unusual names):",skipped.join(", "));
