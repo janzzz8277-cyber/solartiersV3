@@ -312,4 +312,15 @@ function dashUR(){
 }
 new MutationObserver(dashUR).observe(document.body,{childList:true,subtree:true});
 dashUR();
+/* ---------- only one COMPARE button ---------- */
+function dedupeCompare(){
+  const tools=q("#tiers .tools");
+  if(!tools)return;
+  const buttons=all("button,a",tools).filter(b=>/compare/i.test(b.textContent));
+  if(buttons.length<2)return;
+  const keep=buttons.find(b=>b.classList.contains("cmp-btn"))||buttons[0];
+  buttons.forEach(b=>{if(b!==keep)b.remove()});
+}
+new MutationObserver(dedupeCompare).observe(document.body,{childList:true,subtree:true});
+dedupeCompare();
 })();
