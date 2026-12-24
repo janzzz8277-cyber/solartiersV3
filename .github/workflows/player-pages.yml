@@ -5,7 +5,7 @@ on:
   push:
     paths:
       - "SolarTiers/data/players.json"
-      - "scripts/make-player-pages.js"
+      - "make-player-pages.js"
   workflow_dispatch:
 
 permissions:
@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Make the pages
-        run: node scripts/make-player-pages.js
+        run: node make-player-pages.js
 
       - name: Save them to the repository
         run: |
