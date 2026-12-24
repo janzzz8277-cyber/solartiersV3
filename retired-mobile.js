@@ -129,6 +129,8 @@ let current="";
 const keepLink=openProfile;
 openProfile=name=>{
   keepLink(name);
+  // the tier logos appear already in place: cancel the pop-in animation before anything is painted
+  $("profileGrid").getAnimations({subtree:true}).forEach(a=>a.cancel());
   current=name;
   try{history.replaceState(null,"","#"+encodeURIComponent(name))}catch(e){}
 };

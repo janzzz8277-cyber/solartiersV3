@@ -699,7 +699,12 @@ footer{color:#b4a3cf;text-align:center;padding:22px;border-top:1px solid #381e5c
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
-</style></head>
+</style>
+<style>
+.overall-mode-tier.ur,.profile-tier-code.ur{position:relative;-webkit-text-fill-color:transparent}
+.overall-mode-tier.ur:after,.profile-tier-code.ur:after{content:"-";position:absolute;inset:0;text-align:center;-webkit-text-fill-color:currentcolor}
+</style>
+</head>
 <body>
 <header><div class="nav">
 <a class="brand" href="#" onclick="nav('home');return false"><span class="brandmark" id="logo">☀</span>SOLARTIERS</a>
