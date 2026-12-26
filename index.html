@@ -1,6 +1,141 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- SolarTiers loading screen. Paste this at the very top of <head> in index.html (before the other <style> tags).
+     The code at the end of faq.js removes it a moment after the page has loaded. -->
+<style id="boot-css">
+html.boot{overflow:hidden}
+html:not(.boot) #boot{display:none}
+#boot{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:radial-gradient(55% 55% at 50% 42%,#33156099,transparent 72%),radial-gradient(40% 40% at 85% 90%,#4c1d9544,transparent 70%),#06030d;transition:opacity .48s ease,scale .48s cubic-bezier(.22,1,.36,1),filter .48s ease}
+html.boot-out #boot{opacity:0;scale:1.05;filter:blur(8px);pointer-events:none}
+#boot .b-wrap{display:flex;flex-direction:column;align-items:center;gap:26px;padding:20px}
+#boot .b-logo{position:relative;width:96px;height:96px;display:grid;place-items:center}
+#boot .b-glow{position:absolute;inset:-34px;border-radius:50%;background:radial-gradient(circle,#a855f760,transparent 66%);animation:bPulse 2.4s ease-in-out infinite}
+#boot .b-ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 48%,#7c3aed 78%,#f3e8ff 100%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));animation:bSpin 1.15s linear infinite}
+#boot .b-ring.two{inset:11px;opacity:.55;animation-duration:1.9s;animation-direction:reverse}
+#boot .b-sun{position:relative;width:42px;height:42px;color:#e9d5ff;filter:drop-shadow(0 0 12px #a855f7);animation:bSun 6s linear infinite}
+#boot .b-name{display:flex;font:900 22px/1 Inter,system-ui,sans-serif;letter-spacing:.32em;margin-right:-.32em;color:#fff}
+#boot .b-name span{opacity:0;animation:bLetter .7s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(.15s + var(--i)*65ms)}
+#boot .b-tag{margin-top:-14px;font:700 11px/1 Inter,system-ui,sans-serif;letter-spacing:.3em;margin-right:-.3em;color:#9b88ba;opacity:0;animation:bFade .8s ease forwards .95s}
+#boot .b-bar{width:min(230px,62vw);height:3px;border-radius:3px;background:#ffffff14;overflow:hidden}
+#boot .b-bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#7c3aed,#e9d5ff);box-shadow:0 0 12px #a855f7;transform-origin:left;transform:scaleX(.92);animation:bLoad 2.6s cubic-bezier(.2,.7,.2,1) both}
+html.boot-out #boot .b-bar i{animation:none;transform:scaleX(1);transition:transform .3s ease}
+@keyframes bSpin{to{rotate:360deg}}
+@keyframes bSun{to{rotate:360deg}}
+@keyframes bPulse{50%{opacity:.5;scale:.9}}
+@keyframes bLetter{from{opacity:0;translate:0 12px;filter:blur(6px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+@keyframes bFade{to{opacity:1}}
+@keyframes bLoad{0%{transform:scaleX(0)}55%{transform:scaleX(.7)}100%{transform:scaleX(.92)}}
+@media(prefers-reduced-motion:reduce){#boot .b-ring,#boot .b-glow,#boot .b-sun{animation:none}#boot .b-name span{animation-duration:.01s;animation-delay:0s}}
+@media(max-width:480px){#boot .b-name{font-size:18px}#boot .b-logo{width:84px;height:84px}}
+<!-- SolarTiers loading screen. Keep at the very top of <head>.
+     The code at the end of faq.js removes it a moment after the page has loaded. -->
+<link rel="icon" type="image/png" href="solartiers.png">
+<style id="boot-css">
+html.boot{overflow:hidden}
+html:not(.boot) #boot{display:none}
+#boot{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:radial-gradient(55% 55% at 50% 42%,#33156099,transparent 72%),radial-gradient(40% 40% at 85% 90%,#4c1d9544,transparent 70%),#06030d;transition:opacity .48s ease,scale .48s cubic-bezier(.22,1,.36,1),filter .48s ease}
+html.boot-out #boot{opacity:0;scale:1.05;filter:blur(8px);pointer-events:none}
+#boot .b-wrap{display:flex;flex-direction:column;align-items:center;gap:26px;padding:20px}
+#boot .b-logo{position:relative;width:128px;height:128px;display:grid;place-items:center}
+#boot .b-glow{position:absolute;inset:-34px;border-radius:50%;background:radial-gradient(circle,#f59e0b55,transparent 66%);animation:bPulse 2.4s ease-in-out infinite}
+#boot .b-ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#f97316 0 22%,transparent 0 33%,#fbbf24 0 62%,transparent 0 70%,#fde047 0 92%,transparent 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));animation:bSpin 1.6s linear infinite}
+#boot .b-ring.two{inset:10px;opacity:.4;animation-duration:2.6s;animation-direction:reverse}
+#boot .b-sun{position:relative;width:108px;height:108px;border-radius:50%;object-fit:cover;box-shadow:0 0 22px #f59e0b55}
+#boot .b-name{display:flex;font:900 22px/1 Inter,system-ui,sans-serif;letter-spacing:.32em;margin-right:-.32em;color:#fff}
+#boot .b-name span{opacity:0;animation:bLetter .7s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(.15s + var(--i)*65ms)}
+#boot .b-tag{margin-top:-14px;font:700 11px/1 Inter,system-ui,sans-serif;letter-spacing:.3em;margin-right:-.3em;color:#fbbf24}
+#boot .b-bar{position:relative;width:min(230px,62vw);height:4px;border-radius:4px;background:#ffffff14;overflow:hidden}
+#boot .b-bar i{position:absolute;top:0;bottom:0;left:0;width:40%;border-radius:4px;background:linear-gradient(90deg,#f97316,#fde047);box-shadow:0 0 12px #f59e0b;animation:bSlide 1.2s ease-in-out infinite}
+html.boot-out #boot .b-bar i{width:100%!important;animation:none!important}
+@keyframes bSlide{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+@keyframes bSpin{to{rotate:360deg}}
+@keyframes bPulse{50%{opacity:.5;scale:.9}}
+@keyframes bLetter{from{opacity:0;translate:0 12px;filter:blur(6px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+@keyframes bFade{to{opacity:1}}
+/* the line keeps moving even when the system has animations turned down */
+@media(prefers-reduced-motion:reduce){
+ #boot .b-glow{animation:none}
+ #boot .b-ring{animation-duration:2.4s!important;animation-iteration-count:infinite!important}
+ #boot .b-ring.two{animation-duration:3.6s!important}
+ #boot .b-name span{animation-duration:.01s;animation-delay:0s}
+ #boot .b-bar i{animation-duration:1.8s!important;animation-iteration-count:infinite!important}
+}
+@media(max-width:480px){#boot .b-name{font-size:18px}#boot .b-logo{width:108px;height:108px}#boot .b-sun{width:90px;height:90px}}
+</style>
+<script>
+(function(){
+ var h=document.documentElement;
+ h.classList.add("boot");
+ var el=document.createElement("div");
+ el.id="boot";el.setAttribute("aria-hidden","true");
+ var name="SOLARTIERS".split("").map(function(c,i){return '<span style="--i:'+i+'">'+c+'</span>'}).join("");
+ el.innerHTML='<div class="b-wrap"><div class="b-logo"><i class="b-glow"></i><i class="b-ring"></i><i class="b-ring two"></i><img class="b-sun" src="solartiers.png?v=3" alt=""></div>'
+  +'<div class="b-name">'+name+'</div><div class="b-tag">MINECRAFT PVP TIER LIST</div><div class="b-bar"><i></i></div></div>';
+ var put=function(){if(document.body){document.body.prepend(el);return true}return false};
+ if(!put()){var mo=new MutationObserver(function(){if(put())mo.disconnect()});mo.observe(h,{childList:true})}
+ /* safety: the loader can never trap a visitor */
+ setTimeout(function(){
+  if(!h.classList.contains("boot"))return;
+  h.classList.add("boot-out");
+  setTimeout(function(){h.classList.remove("boot","boot-out")},520);
+ },8000);
+})();
+</script>
+<!-- SolarTiers loading screen. Keep at the very top of <head>.
+     The code at the end of faq.js removes it a moment after the page has loaded. -->
+<link rel="icon" type="image/png" href="solartiers.png">
+<style id="boot-css">
+html.boot{overflow:hidden}
+html:not(.boot) #boot{display:none}
+#boot{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:radial-gradient(55% 55% at 50% 42%,#33156099,transparent 72%),radial-gradient(40% 40% at 85% 90%,#4c1d9544,transparent 70%),#06030d;transition:opacity .48s ease,scale .48s cubic-bezier(.22,1,.36,1),filter .48s ease}
+html.boot-out #boot{opacity:0;scale:1.05;filter:blur(8px);pointer-events:none}
+#boot .b-wrap{display:flex;flex-direction:column;align-items:center;gap:26px;padding:20px}
+#boot .b-logo{position:relative;width:128px;height:128px;display:grid;place-items:center}
+#boot .b-glow{position:absolute;inset:-34px;border-radius:50%;background:radial-gradient(circle,#f59e0b55,transparent 66%);animation:bPulse 2.4s ease-in-out infinite}
+#boot .b-ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#f97316 0 22%,transparent 0 33%,#fbbf24 0 62%,transparent 0 70%,#fde047 0 92%,transparent 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));animation:bSpin 1.6s linear infinite}
+#boot .b-ring.two{inset:10px;opacity:.4;animation-duration:2.6s;animation-direction:reverse}
+#boot .b-sun{position:relative;width:86px;height:86px;border-radius:50%;object-fit:cover;box-shadow:0 0 22px #f59e0b55}
+#boot .b-name{display:flex;font:900 22px/1 Inter,system-ui,sans-serif;letter-spacing:.32em;margin-right:-.32em;color:#fff}
+#boot .b-name span{opacity:0;animation:bLetter .7s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(.15s + var(--i)*65ms)}
+#boot .b-tag{margin-top:-14px;font:700 11px/1 Inter,system-ui,sans-serif;letter-spacing:.3em;margin-right:-.3em;color:#fbbf24;opacity:0;animation:bFade .8s ease forwards .95s}
+#boot .b-bar{position:relative;width:min(230px,62vw);height:4px;border-radius:4px;background:#ffffff14;overflow:hidden}
+#boot .b-bar i{position:absolute;top:0;bottom:0;left:0;width:40%;border-radius:4px;background:linear-gradient(90deg,#f97316,#fde047);box-shadow:0 0 12px #f59e0b;animation:bSlide 1.2s ease-in-out infinite}
+html.boot-out #boot .b-bar i{width:100%!important;animation:none!important}
+@keyframes bSlide{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+@keyframes bSpin{to{rotate:360deg}}
+@keyframes bPulse{50%{opacity:.5;scale:.9}}
+@keyframes bLetter{from{opacity:0;translate:0 12px;filter:blur(6px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+@keyframes bFade{to{opacity:1}}
+/* the line keeps moving even when the system has animations turned down */
+@media(prefers-reduced-motion:reduce){
+ #boot .b-glow{animation:none}
+ #boot .b-ring{animation-duration:2.4s!important;animation-iteration-count:infinite!important}
+ #boot .b-ring.two{animation-duration:3.6s!important}
+ #boot .b-name span{animation-duration:.01s;animation-delay:0s}
+ #boot .b-bar i{animation-duration:1.8s!important;animation-iteration-count:infinite!important}
+}
+@media(max-width:480px){#boot .b-name{font-size:18px}#boot .b-logo{width:108px;height:108px}#boot .b-sun{width:72px;height:72px}}
+</style>
+<script>
+(function(){
+ var h=document.documentElement;
+ h.classList.add("boot");
+ var el=document.createElement("div");
+ el.id="boot";el.setAttribute("aria-hidden","true");
+ var name="SOLARTIERS".split("").map(function(c,i){return '<span style="--i:'+i+'">'+c+'</span>'}).join("");
+ el.innerHTML='<div class="b-wrap"><div class="b-logo"><i class="b-glow"></i><i class="b-ring"></i><i class="b-ring two"></i><img class="b-sun" src="solartiers.png?v=2" alt=""></div>'
+  +'<div class="b-name">'+name+'</div><div class="b-tag">MINECRAFT PVP TIER LIST</div><div class="b-bar"><i></i></div></div>';
+ var put=function(){if(document.body){document.body.prepend(el);return true}return false};
+ if(!put()){var mo=new MutationObserver(function(){if(put())mo.disconnect()});mo.observe(h,{childList:true})}
+ /* safety: the loader can never trap a visitor */
+ setTimeout(function(){
+  if(!h.classList.contains("boot"))return;
+  h.classList.add("boot-out");
+  setTimeout(function(){h.classList.remove("boot","boot-out")},520);
+ },8000);
+})();
+</script>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090612"><title>SolarTiers — PvP Rankings</title>
 <link rel="preconnect" href="https://fonts.googleapis"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1436,8 +1571,9 @@ renderHomeModes();showPage("home");selectMode("Overall");buildTierSelects();load
 <script src="achievements.js"></script>
 <script src="home-tweaks.js"></script>
 <script src="retired-mobile.js"></script>
-<script src="faq.js"></script>
+<script src="faq.js?v=4"></script>
 <script src="mobile-menu.js"></script>
 <script src="home-layout.js"></script>
 <script src="patch.js?v=9"></script>
+<script src="fixes.js"></script>
 </body></html>
