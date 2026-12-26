@@ -6,7 +6,7 @@
       "rankings": {
         "Sword": "HT3",
         "Axe": "HT4",
-        "UHC": "UR",
+        "UHC": "HT1",
         "Pot": "LT3",
         "NethOP": "LT3",
         "SMP": "HT4",
@@ -18,6 +18,12 @@
         "Tester"
       ],
       "history": [
+        {
+          "m": "UHC",
+          "from": "UR",
+          "to": "HT1",
+          "date": "2026-12-26T13:36:08.121Z"
+        },
         {
           "mode": "Axe",
           "from": "UR",
