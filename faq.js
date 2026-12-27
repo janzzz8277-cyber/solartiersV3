@@ -24,6 +24,9 @@ const I={
  help:ic('<circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.4-1 1-1 1.700M12 17h.01"/>'),
  link:ic('<path d="M10 13a5 5 0 0 0 7.070 0l3-3a5 5 0 0 0-7.070-7.070l-1.700 1.700M14 11a5 5 0 0 0-7.070 0l-3 3a5 5 0 0 0 7.070 7.070l1.700-1.700"/>'),
  out:ic('<path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"/>'),
+ dl:ic('<path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M5 19h14"/>'),
+ cube:ic('<path d="m12 3 8 4.500v9L12 21l-8-4.500v-9z"/><path d="m4 7.500 8 4.500 8-4.500M12 12v9"/>'),
+ x:ic('<path d="M6 6l12 12M18 6 6 18"/>'),
  check:ic('<path d="m5 12.5 4.5 4.5L19 7"/>')
 };
 
@@ -42,6 +45,8 @@ const FAQ=[
  ["How do I share a player profile?","Open the profile and press Copy profile link. Download card saves the profile as an image."],
  ["Can I copy a username or UUID?","Yes. Right-click a player in the leaderboard and choose Copy Username, Copy UUID or Copy Tiers."]
 ];
+const MOD_BASE="https://github.com/janzzz8277-cyber/SolarTagger/releases/download/v4/";
+const MOD=[["26.2","SolarTagger-1.4.1-mc26.2.jar",1],["26.1","SolarTagger-1.4.1-mc26.1.jar",0],["1.21.11","SolarTagger-1.4.1-mc1.21.11.jar",0]];
 const dchips=a=>`<div class="dchips">${a.join("")}</div>`;
 const names={1:"Gold",2:"Silver",3:"Orange",4:"Purple",5:"Green"};
 const tierChips=tierOrder.filter(t=>t!=="UR").map(t=>`<span class="dchip" style="--c:${tierColor[tierNum(t)]}"><b>${t}</b>${pts[t]} pts</span>`);
@@ -89,6 +94,11 @@ const SECTIONS=[
   <p>Click any player to open their profile: region, overall rank, total points, combat title and the tier in every mode.</p>
   <p><b>Copy profile link</b> gives a link that opens the profile directly, and in Discord it shows a card with the name, points and rank. <b>Download card</b> saves the profile as an image.</p>
   <p>Press <b>Compare</b> on the Tiers page to put two players side by side. Right-click a player to copy their username, UUID or tiers.</p>`},
+ {id:"mod",group:"GUIDES & INFO",title:"SolarTagger mod",icon:"cube",html:()=>`
+  <p><b>SolarTagger</b> is our Fabric mod. It shows a player's SolarTiers tier next to their name in game. Pick the file for your Minecraft version:</p>
+  <div class="g-shots">${[["mod-1.jpg","In game: tier and mode icon above the player's head"],["mod-2.jpg","Mod settings menu: turn the mod, mode, tier text, name tag and tab list on or off"]].map(([f,c])=>`<figure><a href="${f}" class="g-zoom" data-zoom="${f}" aria-label="Open photo"><img src="${f}" alt="${c}" loading="lazy" decoding="async"></a><figcaption>${c}</figcaption></figure>`).join("")}</div>
+  <div class="g-dl">${MOD.map(([v,f,l])=>`<div class="g-dlrow"><div><b>MC ${v}${l?'<em class="g-latest">LATEST</em>':""}</b><span>v1.4.1 · Fabric</span></div><a class="gdlbtn${l?" pri":""}" href="${MOD_BASE}${f}" download rel="noopener">${I.dl}<span>.jar</span></a></div>`).join("")}</div>
+  <ol class="g-steps">${[["Install Fabric","Install Fabric Loader and Fabric API for your Minecraft version."],["Download the .jar","Use the button above that matches your version."],["Drop it in mods","Put the file into your .minecraft/mods folder and start the game."]].map(([h,p])=>`<li><div><b>${h}</b><span>${p}</span></div></li>`).join("")}</ol>`},
  {id:"retired",group:"MORE",title:"Retired tiers",icon:"undo",html:()=>`
   <p>An <b>R</b> in front of a tier, like RLT3, means the player is retired in that mode. The tier is kept and still counts towards their points, but it is greyed out because they no longer compete there.</p>`},
  {id:"regions",group:"MORE",title:"Regions",icon:"globe",html:()=>`
@@ -187,6 +197,32 @@ document.head.appendChild(Object.assign(document.createElement("style"),{textCon
 .g-cd{display:block;margin-top:6px;color:#b4a8c8;font-size:14px;line-height:1.6}
 .g-card:before{content:"→";position:absolute;right:16px;top:16px;color:var(--ga2);font-weight:900;opacity:0;translate:-8px 0;transition:opacity .4s,translate .5s ${EASE}}
 .g-card:hover:before{opacity:1;translate:0 0}
+.g-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.g-shots figure{margin:0;border:1px solid var(--gline);border-radius:14px;background:var(--gcard);overflow:hidden;transition:border-color .4s,box-shadow .45s,translate .45s ${EASE}}
+.g-shots figure:hover{border-color:var(--ga2);box-shadow:0 0 24px #a855f744;translate:0 -3px}
+.g-shots a{display:block;overflow:hidden;aspect-ratio:16/9;background:var(--gbg)}
+.g-shots img{display:block;width:100%;height:100%;object-fit:cover;transition:scale .6s ${EASE}}
+.g-shots figure:hover img{scale:1.04}
+.g-shots figcaption{padding:10px 14px;border-top:1px solid var(--gl);color:var(--gsoft);font-size:13px;line-height:1.5}
+@media(max-width:700px){.g-shots{grid-template-columns:1fr}}
+.g-lb{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:24px;background:rgb(6 3 12/.88);backdrop-filter:blur(6px);opacity:0;transition:opacity .3s}
+.g-lb.on{opacity:1}
+.g-lb img{max-width:min(1200px,100%);max-height:100%;border:0;border-radius:14px;box-shadow:none;scale:.94;transition:scale .4s cubic-bezier(.22,1,.36,1)}
+.g-lb.on img{scale:1}
+.g-lb button{position:absolute;top:18px;right:18px;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:0;background:#100a1c;color:#fff;cursor:pointer;transition:background .25s,rotate .35s}
+.g-lb button:hover{background:#7c3aed;rotate:90deg}
+.g-lb button .gi{width:18px;height:18px}
+.g-shots a{cursor:zoom-in}
+.g-dl{display:grid;margin:0 0 20px;border:1px solid var(--gline);border-radius:14px;background:var(--gcard);overflow:hidden}
+.g-dlrow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 18px;transition:background .35s}
+.g-dlrow+.g-dlrow{border-top:1px solid var(--gl)}.g-dlrow:hover{background:var(--gcard2)}
+.g-dlrow b{display:flex;align-items:center;gap:10px;font-size:17px}.g-dlrow span{display:block;margin-top:3px;color:var(--gdim);font-size:13px}
+.g-latest{font-style:normal;padding:3px 8px;border-radius:6px;background:#a855f726;border:1px solid #a855f766;color:var(--ga3);font-size:10px;font-weight:900;letter-spacing:.08em}
+.gdlbtn{flex:none;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border:1px solid var(--gline);border-radius:10px;background:var(--gcard2);color:var(--gtext);font-weight:800;font-size:14px;text-decoration:none;transition:background .3s,border-color .3s,box-shadow .4s,translate .4s ${EASE}}
+.gdlbtn .gi{width:16px;height:16px}.gdlbtn span{margin:0;color:inherit;font-size:14px}
+.gdlbtn:hover{border-color:var(--ga2);box-shadow:0 0 20px #a855f755;translate:0 -2px}
+.gdlbtn.pri{background:linear-gradient(145deg,#b26bff,#7c3aed);border-color:#c084fc}
+@media(max-width:560px){.g-dlrow{padding:12px 14px}.g-dlrow b{font-size:15px}.gdlbtn{padding:9px 14px}}
 .g-steps{position:relative;margin:0 0 18px;padding:0;list-style:none;counter-reset:s;display:grid;gap:10px}
 .g-steps li{position:relative;counter-increment:s;display:flex;gap:14px;padding:14px 16px;border:1px solid var(--gl);border-radius:12px;background:var(--gcard);transition:border-color .4s,translate .45s ${EASE}}
 .g-steps li:hover{border-color:#a855f799;translate:4px 0}
@@ -267,7 +303,7 @@ document.head.appendChild(Object.assign(document.createElement("style"),{textCon
  .gcrumb small{display:none}
 }
 @media(hover:none){
- .gnav button:hover,.g-card:hover,.g-mode:hover,.g-steps li:hover,.gbtn:hover,.g-pager button:hover,.dchip:hover{translate:none}
+ .gnav button:hover,.g-card:hover,.g-mode:hover,.gdlbtn:hover,.g-steps li:hover,.gbtn:hover,.g-pager button:hover,.dchip:hover{translate:none}
  .g-card:hover:before{opacity:0}
 }
 @media(prefers-reduced-motion:reduce){
@@ -303,7 +339,7 @@ secs.forEach((el,i)=>{
 });
 
 const slug=i=>"guide-"+SECTIONS[i].id;
-const CONT=".g-cards,.g-steps,.g-modes,.g-table,.faq-list,.dchips,.calc-modes";
+const CONT=".g-cards,.g-steps,.g-shots,.g-dl,.g-modes,.g-table,.faq-list,.dchips,.calc-modes";
 const stopAnims=el=>el.getAnimations({subtree:true}).forEach(a=>{if(a.animationName===undefined)a.cancel()});   // keep the CSS float/glow loops running
 const gmain=q(".gmain",page);
 function reveal(el,dir){
@@ -481,37 +517,22 @@ showPage=id=>{
 };
 
 /* ---------- loading screen: show the finished site, never the old one for a moment ---------- */
-/* ---------- small Previous / Next buttons under each guide ---------- */
-document.head.appendChild(Object.assign(document.createElement("style"),{textContent:`
-.g-pager{flex-direction:row;flex-wrap:wrap;align-items:center;margin-top:26px;padding-top:18px}
-.g-pager:before{background:var(--gl)}
-.g-pager>*{flex:0 1 auto}
-.g-pager button{padding:11px 16px;border-radius:10px;border-color:#a855f755;background:#a855f70d;font-size:14px}
-.g-pager .next{margin-left:auto}
-.g-pager small{display:none}
-/* the loading screen only fades out, without zoom or blur */
-#boot{transition:opacity .4s ease}
-html.boot-out #boot{scale:1;filter:none}
-`}));
-
-/* ---------- loading screen: leave only when the page has stopped changing ---------- */
 (()=>{
  const html=document.documentElement;
- if(!html.classList.contains("boot"))return;
+ if(!html.classList.contains("boot")||window.__bootManaged)return;     // the screen starts from boot-head.html in <head>
  const t0=performance.now();
- let last=t0,loaded=document.readyState==="complete",fonts=!document.fonts;
- const mo=new MutationObserver(()=>{last=performance.now()});
- mo.observe(document.body,{childList:true,subtree:true});
- if(!loaded)addEventListener("load",()=>{loaded=true;last=performance.now()},{once:true});
- if(document.fonts)document.fonts.ready.then(()=>{fonts=true});
- const timer=setInterval(()=>{
-  const now=performance.now();
-  const ready=loaded&&fonts&&now-last>500&&now-t0>900;
-  if(!ready&&now-t0<5000)return;
-  clearInterval(timer);mo.disconnect();
+ const done=()=>setTimeout(()=>{
   html.classList.add("boot-out");
-  setTimeout(()=>html.classList.remove("boot","boot-out"),420);
- },100);
-})();
+  setTimeout(()=>html.classList.remove("boot","boot-out"),480);
+ },Math.max(0,700-(performance.now()-t0)));
+ if(document.readyState==="complete")done();else addEventListener("load",done,{once:true});
 })();
 
+/* photo viewer */
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("[data-zoom]");if(!a)return;e.preventDefault();
+ const lb=document.createElement("div");lb.className="g-lb";lb.innerHTML=`<img src="${a.dataset.zoom}" alt=""><button type="button" aria-label="Close">${I.x}</button>`;
+ const close=()=>{lb.classList.remove("on");document.removeEventListener("keydown",k,true);setTimeout(()=>lb.remove(),300)};
+ const k=ev=>{if(ev.key==="Escape"){ev.stopPropagation();close()}};
+ lb.addEventListener("click",ev=>{if(ev.target.tagName!=="IMG")close()});document.addEventListener("keydown",k,true);
+ document.body.appendChild(lb);requestAnimationFrame(()=>lb.classList.add("on"))});
+})();
