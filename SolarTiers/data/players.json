@@ -19,16 +19,16 @@
       ],
       "history": [
         {
-          "m": "UHC",
-          "from": "HT1",
-          "to": "UR",
-          "date": "2026-12-26T13:38:37.738Z"
+          "m": "NethOP",
+          "from": "HT4",
+          "to": "LT3",
+          "date": "2026-12-26T14:08:44.255Z"
         },
         {
-          "m": "UHC",
-          "from": "UR",
-          "to": "HT1",
-          "date": "2026-12-26T13:36:08.121Z"
+          "m": "Sword",
+          "from": "LT3",
+          "to": "HT3",
+          "date": "2026-12-26T14:08:44.255Z"
         },
         {
           "mode": "Axe",
@@ -230,7 +230,37 @@
         "SMP": "UR",
         "Mace": "UR",
         "Vanilla": "UR"
-      }
+      },
+      "history": [
+        {
+          "m": "NethOP",
+          "from": "UR",
+          "to": "LT5",
+          "date": "2026-12-26T16:44:40.629Z"
+        }
+      ]
+    },
+    {
+      "username": "Just3lou",
+      "region": "EU",
+      "rankings": {
+        "Sword": "LT4",
+        "Axe": "UR",
+        "UHC": "UR",
+        "Pot": "UR",
+        "NethOP": "UR",
+        "SMP": "UR",
+        "Mace": "UR",
+        "Vanilla": "UR"
+      },
+      "history": [
+        {
+          "m": "Sword",
+          "from": "UR",
+          "to": "LT4",
+          "date": "2026-12-27T17:50:30.075Z"
+        }
+      ]
     }
   ]
 }
