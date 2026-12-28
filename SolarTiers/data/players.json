@@ -9,7 +9,7 @@
         "UHC": "UR",
         "Pot": "LT3",
         "NethOP": "LT3",
-        "SMP": "HT4",
+        "SMP": "LT3",
         "Mace": "LT4",
         "Vanilla": "UR"
       },
@@ -18,6 +18,12 @@
         "Tester"
       ],
       "history": [
+        {
+          "m": "SMP",
+          "from": "HT4",
+          "to": "LT3",
+          "date": "2026-12-28T19:47:23.834Z"
+        },
         {
           "m": "NethOP",
           "from": "HT4",
