@@ -27,6 +27,7 @@ const I={
  dl:ic('<path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M5 19h14"/>'),
  cube:ic('<path d="m12 3 8 4.500v9L12 21l-8-4.500v-9z"/><path d="m4 7.500 8 4.500 8-4.500M12 12v9"/>'),
  x:ic('<path d="M6 6l12 12M18 6 6 18"/>'),
+ shield:ic('<path d="M12 3 4 6v6c0 5 3.500 8 8 9 4.500-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>'),
  check:ic('<path d="m5 12.5 4.5 4.5L19 7"/>')
 };
 
@@ -47,6 +48,14 @@ const FAQ=[
 ];
 const MOD_BASE="https://github.com/janzzz8277-cyber/SolarTagger/releases/download/v4/";
 const MOD=[["26.2","SolarTagger-1.4.1-mc26.2.jar",1],["26.1","SolarTagger-1.4.1-mc26.1.jar",0],["1.21.11","SolarTagger-1.4.1-mc1.21.11.jar",0]];
+const esc=v=>String(v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let TESTERS=null;
+const testersHTML=()=>{
+ if(TESTERS===null)return '<p class="g-mut">Loading testers...</p>';
+ if(!TESTERS.length)return `<p class="g-mut">No testers are listed yet. Ask on Discord.</p>`;
+ return `<div class="g-testers">${TESTERS.map(t=>`<div class="g-tester"><img src="https://mc-heads.net/avatar/${encodeURIComponent(t.uuid||t.name)}/64" alt="" width="52" height="52" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>${esc(t.name)}</b>${t.region?` ${regBadge(t.region)}`:""}<div class="tm">${(t.modes||[]).map(m=>`<span title="${esc(m)}">${icon(m)}</span>`).join("")}</div></div></div>`).join("")}</div>`;
+};
+window.__renderTesters=list=>{if(list)TESTERS=list;const el=document.getElementById("gTesters");if(el)el.innerHTML=testersHTML()};
 const dchips=a=>`<div class="dchips">${a.join("")}</div>`;
 const names={1:"Gold",2:"Silver",3:"Orange",4:"Purple",5:"Green"};
 const tierChips=tierOrder.filter(t=>t!=="UR").map(t=>`<span class="dchip" style="--c:${tierColor[tierNum(t)]}"><b>${t}</b>${pts[t]} pts</span>`);
@@ -94,6 +103,9 @@ const SECTIONS=[
   <p>Click any player to open their profile: region, overall rank, total points, combat title and the tier in every mode.</p>
   <p><b>Copy profile link</b> gives a link that opens the profile directly, and in Discord it shows a card with the name, points and rank. <b>Download card</b> saves the profile as an image.</p>
   <p>Press <b>Compare</b> on the Tiers page to put two players side by side. Right-click a player to copy their username, UUID or tiers.</p>`},
+ {id:"testers",group:"GUIDES & INFO",title:"Testers",icon:"shield",html:()=>`
+  <p>Testers run the tier tests. Message one of them on Discord, tell them the mode and your region, and they will arrange your match.</p>
+  <div id="gTesters">${testersHTML()}</div>${discordBtn}`},
  {id:"mod",group:"GUIDES & INFO",title:"SolarTagger mod",icon:"cube",html:()=>`
   <p><b>SolarTagger</b> is our Fabric mod. It shows a player's SolarTiers tier next to their name in game. Pick the file for your Minecraft version:</p>
   <div class="g-shots">${[["mod-1.jpg","In game: tier and mode icon above the player's head"],["mod-2.jpg","Mod settings menu: turn the mod, mode, tier text, name tag and tab list on or off"]].map(([f,c])=>`<figure><a href="${f}" class="g-zoom" data-zoom="${f}" aria-label="Open photo"><img src="${f}" alt="${c}" loading="lazy" decoding="async"></a><figcaption>${c}</figcaption></figure>`).join("")}</div>
@@ -197,6 +209,14 @@ document.head.appendChild(Object.assign(document.createElement("style"),{textCon
 .g-cd{display:block;margin-top:6px;color:#b4a8c8;font-size:14px;line-height:1.6}
 .g-card:before{content:"→";position:absolute;right:16px;top:16px;color:var(--ga2);font-weight:900;opacity:0;translate:-8px 0;transition:opacity .4s,translate .5s ${EASE}}
 .g-card:hover:before{opacity:1;translate:0 0}
+.g-testers{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:0 0 18px}
+.g-tester{display:flex;align-items:center;gap:14px;padding:14px;border:1px solid var(--gline);border-radius:14px;background:var(--gcard);transition:border-color .4s,translate .45s ${EASE}}
+.g-tester:hover{border-color:var(--ga2);translate:0 -3px}
+.g-tester img{flex:none;width:52px;height:52px;border-radius:10px;image-rendering:pixelated;background:var(--gcard2)}
+.g-tester b{font-size:16px}.g-tester .reg{margin-left:8px;vertical-align:middle}
+.g-tester .tm{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.g-tester .tm span{display:grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--gcard2);border:1px solid var(--gl)}
+.g-tester .tm img{width:18px;height:18px;border-radius:0;background:none}
+.g-mut{color:var(--gdim)}
 .g-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 18px}
 .g-shots figure{margin:0;border:1px solid var(--gline);border-radius:14px;background:var(--gcard);overflow:hidden;transition:border-color .4s,box-shadow .45s,translate .45s ${EASE}}
 .g-shots figure:hover{border-color:var(--ga2);box-shadow:0 0 24px #a855f744;translate:0 -3px}
@@ -339,7 +359,7 @@ secs.forEach((el,i)=>{
 });
 
 const slug=i=>"guide-"+SECTIONS[i].id;
-const CONT=".g-cards,.g-steps,.g-shots,.g-dl,.g-modes,.g-table,.faq-list,.dchips,.calc-modes";
+const CONT=".g-cards,.g-testers,.g-steps,.g-shots,.g-dl,.g-modes,.g-table,.faq-list,.dchips,.calc-modes";
 const stopAnims=el=>el.getAnimations({subtree:true}).forEach(a=>{if(a.animationName===undefined)a.cancel()});   // keep the CSS float/glow loops running
 const gmain=q(".gmain",page);
 function reveal(el,dir){
@@ -535,4 +555,9 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
  const k=ev=>{if(ev.key==="Escape"){ev.stopPropagation();close()}};
  lb.addEventListener("click",ev=>{if(ev.target.tagName!=="IMG")close()});document.addEventListener("keydown",k,true);
  document.body.appendChild(lb);requestAnimationFrame(()=>lb.classList.add("on"))});
+
+/* testers list from data/testers.json */
+(async()=>{let list=[];
+ for(const u of ["./data/testers.json","./SolarTiers/data/testers.json"]){try{const r=await fetch(u+"?t="+Math.floor(Date.now()/6e4),{cache:"no-store"});if(!r.ok)continue;const d=await r.json();const a=Array.isArray(d)?d:d.testers;if(Array.isArray(a)){list=a;break}}catch(e){}}
+ window.__renderTesters(list)})();
 })();
