@@ -8,6 +8,13 @@
         "Pot",
         "NethOP"
       ]
+    },
+    {
+      "name": "_XARBE",
+      "region": "EU",
+      "modes": [
+        "Sword"
+      ]
     }
   ]
 }
