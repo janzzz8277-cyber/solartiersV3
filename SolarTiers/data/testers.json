@@ -2,11 +2,12 @@
   "testers": [
     {
       "name": "Kradusss",
-      "region": "EU",
+      "region": "NA",
       "modes": [
         "Sword",
         "Pot",
-        "NethOP"
+        "NethOP",
+        "SMP"
       ]
     }
   ]
