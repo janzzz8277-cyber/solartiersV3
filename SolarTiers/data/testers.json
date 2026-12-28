@@ -1,3 +1,14 @@
 {
-  "testers": []
+  "testers": [
+    {
+      "name": "Kradusss",
+      "region": "EU",
+      "modes": [
+        "Sword",
+        "Pot",
+        "NethOP",
+        "SMP"
+      ]
+    }
+  ]
 }
