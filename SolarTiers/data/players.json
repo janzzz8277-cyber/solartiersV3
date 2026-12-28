@@ -2,22 +2,54 @@
   "players": [
     {
       "username": "Kradusss",
-      "region": "EU",
+      "region": "NA",
       "rankings": {
-        "Sword": "HT3",
-        "Axe": "HT4",
+        "Sword": "UR",
+        "Axe": "UR",
         "UHC": "UR",
-        "Pot": "LT3",
-        "NethOP": "LT3",
-        "SMP": "LT3",
-        "Mace": "LT4",
+        "Pot": "UR",
+        "NethOP": "UR",
+        "SMP": "UR",
+        "Mace": "UR",
         "Vanilla": "UR"
       },
-      "uuid": "f845a190-f2d1-46ca-b91c-57afa2ac1fa1",
-      "roles": [
-        "Tester"
-      ],
       "history": [
+        {
+          "m": "Mace",
+          "from": "LT4",
+          "to": "UR",
+          "date": "2026-12-28T19:48:21.222Z"
+        },
+        {
+          "m": "SMP",
+          "from": "LT3",
+          "to": "UR",
+          "date": "2026-12-28T19:48:21.222Z"
+        },
+        {
+          "m": "NethOP",
+          "from": "LT3",
+          "to": "UR",
+          "date": "2026-12-28T19:48:21.222Z"
+        },
+        {
+          "m": "Pot",
+          "from": "LT3",
+          "to": "UR",
+          "date": "2026-12-28T19:48:21.222Z"
+        },
+        {
+          "m": "Axe",
+          "from": "HT4",
+          "to": "UR",
+          "date": "2026-12-28T19:48:21.222Z"
+        },
+        {
+          "m": "Sword",
+          "from": "HT3",
+          "to": "UR",
+          "date": "2026-12-28T19:48:21.222Z"
+        },
         {
           "m": "SMP",
           "from": "HT4",
@@ -102,7 +134,8 @@
           "to": "UR",
           "t": 1797675247752
         }
-      ]
+      ],
+      "uuid": "f845a190-f2d1-46ca-b91c-57afa2ac1fa1"
     },
     {
       "username": "_XARBE",
