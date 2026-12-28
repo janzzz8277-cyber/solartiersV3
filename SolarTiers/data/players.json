@@ -261,6 +261,21 @@
           "date": "2026-12-27T17:50:30.075Z"
         }
       ]
+    },
+    {
+      "username": "Gagagag77",
+      "region": "NA",
+      "rankings": {
+        "Sword": "UR",
+        "Axe": "UR",
+        "UHC": "UR",
+        "Pot": "UR",
+        "NethOP": "UR",
+        "SMP": "UR",
+        "Mace": "UR",
+        "Vanilla": "UR"
+      },
+      "history": []
     }
   ]
 }
