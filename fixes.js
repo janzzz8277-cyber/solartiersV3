@@ -467,7 +467,7 @@ function paint(){
 paint();setInterval(paint,1000);
 })();
 
-// ===== NameMC link in the profile (skins are refreshed by skin-live.js) =====
+// ===== NameMC link in the profile (skins are refreshed by skin-fix.js) =====
 (()=>{
 const title=document.getElementById("profileName");
 const link=Object.assign(document.createElement("a"),{target:"_blank",rel:"noopener",textContent:"NameMC ↗"});
@@ -482,35 +482,4 @@ title.closest(".profile-card-box").append(link);
 const set=()=>{link.href="https://namemc.com/profile/"+encodeURIComponent(title.textContent)};
 new MutationObserver(set).observe(title,{childList:true});
 set();
-})();
-
-// ===== automatic skins: ask for the current texture, then draw exactly that texture =====
-(()=>{
-const hashes=new Map();   // lower-case name -> promise of the texture code
-// data/skins.json comes straight from Mojang (written by the GitHub workflow)
-const fresh=fetch("data/skins.json",{cache:"no-store"}).then(r=>r.ok?r.json():{}).catch(()=>({}))
-  .then(list=>new Map(Object.entries(list).map(([n,h])=>[n.toLowerCase(),h])));
-async function hashOf(name){
-  const key=name.toLowerCase(),list=await fresh;
-  if(list.has(key))return list.get(key);
-  if(!hashes.has(key))hashes.set(key,fetch("https://playerdb.co/api/player/minecraft/"+encodeURIComponent(name),{cache:"no-store"})
-    .then(r=>r.json())
-    .then(d=>(d?.data?.player?.skin_texture||"").split("/").pop()||null)
-    .catch(()=>null));
-  return hashes.get(key);
-}
-async function swap(img){
-  const src=img.getAttribute("src")||"";
-  const m=src.match(/(?:crafty\.gg\/3d\/bust|mc-heads\.net\/(avatar|body))\/([^/?]+)/);
-  if(!m)return;
-  const name=decodeURIComponent(m[2]);
-  if(name.length>16)return;                          // already a texture code
-  const hash=await hashOf(name);
-  if(!hash||img.getAttribute("src")!==src)return; // unknown player: keep the old picture
-  img.onerror=()=>{img.onerror=null;img.src=src};
-  img.src=m[1]==="avatar"?`https://mc-heads.net/avatar/${hash}/112`:`https://render.crafty.gg/3d/bust/${hash}`;
-}
-const scan=()=>document.querySelectorAll("img").forEach(swap);
-new MutationObserver(scan).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:["src"]});
-scan();
 })();
