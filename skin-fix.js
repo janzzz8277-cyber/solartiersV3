@@ -106,29 +106,21 @@ async function process(img){
   if(known){name=known.username;if(known.uuid)uuid=strip(known.uuid)}
 
   const s=await currentSkin(name,uuid);
+  if(s.slim==null&&known&&typeof known.slim==="boolean")s.slim=known.slim;   // or set "slim":true on the player in players.json
   if(img.getAttribute("src")!==src)return;                   // the page changed this picture meanwhile
 
-  // crafty / mc-heads do NOT accept a texture code (they answer with a default Steve), so they are asked by UUID / name
-  // and add the skin code only as a cache-buster: a new skin = a new address = a fresh picture.
-  const v=s.hash?s.hash.slice(0,10):"";
-  const withV=r=>{
-    if(!v)return r;
-    const p=new URLSearchParams(r.startsWith("?")?r.slice(1):"");
-    p.set("v",v);
-    return "?"+p;
-  };
-  const at=(x,fresh)=>`${base}/${encodeURIComponent(x)}${fresh?withV(rest):rest}`;
+  const at=x=>`${base}/${encodeURIComponent(x)}${rest}`;
   const chain=[];
-  // 0. NMSR draws the EXACT skin from its texture code (and knows slim/classic from the flag in skins.json)
-  if(s.hash){
+  // Slim (thin-arm) skins: the texture code does not say "thin arms" and crafty draws them with thick arms,
+  // so these are drawn by NMSR, which takes the code AND the model.
+  if(s.hash&&s.slim===true){
     const kind=/3d\/bust/i.test(base)?"bust":/mc-heads\.net\/(?:avatar|head)/i.test(base)?"face":/mc-heads\.net\/(?:body|player|combo)/i.test(base)?"frontfull":null;
-    if(kind)chain.push(`https://nmsr.nickac.dev/${kind}/${s.hash}${s.slim===true?"?alex":s.slim===false?"?steve":""}`);
+    if(kind)chain.push(`https://nmsr.nickac.dev/${kind}/${s.hash}?alex`);
   }
-  if(s.uuid)chain.push(at(s.uuid,true));                     // 1. by UUID, fresh (survives name changes, keeps slim arms)
-  if(s.name)chain.push(at(s.name,true));                     // 2. by name, fresh
-  if(s.uuid)chain.push(at(s.uuid,false));                    // 3. by UUID
-  if(s.name)chain.push(at(s.name,false));                    // 4. by name
-  if(/crafty|craftdex/i.test(base)&&(s.uuid||s.name))        // 5. last resort: the other service
+  if(s.hash)chain.push(at(s.hash));                          // 1. the exact current skin
+  if(s.uuid)chain.push(at(s.uuid));                          // 2. by UUID (survives name changes)
+  if(s.name)chain.push(at(s.name));                          // 3. by name
+  if(/crafty|craftdex/i.test(base)&&(s.uuid||s.name))        // 4. last resort: the other service
     chain.push(`https://mc-heads.net/body/${encodeURIComponent(s.uuid||s.name)}/256`);
 
   const broken=img.complete&&img.naturalWidth===0;           // the current picture did not load at all
