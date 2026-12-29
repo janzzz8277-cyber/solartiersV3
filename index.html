@@ -1478,6 +1478,7 @@ document.addEventListener("keydown",e=>{
  }
 });
 $("year").textContent=new Date().getFullYear();
+
 [LOGO,"./solartiers.png","icons/solartiers.png","logo.png","icons/logo.png"].forEach(u=>{if(!u)return;const i=new Image();i.onload=()=>{$("logo").innerHTML=`<img src="${u}" alt="SolarTiers">`};i.src=u});
 bindTitleTooltip();
 bindRankTooltip();
