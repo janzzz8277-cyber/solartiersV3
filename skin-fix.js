@@ -157,6 +157,7 @@ const walk=n=>{
   if(n.tagName==="IMG")process(n);
   else if(n.querySelectorAll)n.querySelectorAll("img").forEach(process);
 };
+
 new MutationObserver(list=>{
   for(const m of list){
     if(m.type==="attributes")process(m.target);
