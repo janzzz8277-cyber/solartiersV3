@@ -70,7 +70,7 @@ const limit=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))])
 async function currentSkin(name,uuid){
   await fileReady;
   const fh=name&&file.get(lc(name));               // data/skins.json comes straight from Mojang: use it first
-  if(fh?.h)return {hash:fh.h,uuid:uuid||fh.u||null,name,slim:!!fh.s};
+  if(fh?.h)return {hash:fh.h,uuid:uuid||fh.u||null,name,slim:fh.s===undefined?null:!!fh.s};
   const e=await limit(live(uuid||name),WAIT);      // new players that are not in the file yet
   return {
     hash:e?.h||null,
@@ -108,7 +108,7 @@ async function process(img){
   const s=await currentSkin(name,uuid);
   if(img.getAttribute("src")!==src)return;                   // the page changed this picture meanwhile
 
-  // The services do NOT accept a texture code (they answer with a default Steve), so we ask by UUID / name
+  // crafty / mc-heads do NOT accept a texture code (they answer with a default Steve), so they are asked by UUID / name
   // and add the skin code only as a cache-buster: a new skin = a new address = a fresh picture.
   const v=s.hash?s.hash.slice(0,10):"";
   const withV=r=>{
@@ -119,6 +119,11 @@ async function process(img){
   };
   const at=(x,fresh)=>`${base}/${encodeURIComponent(x)}${fresh?withV(rest):rest}`;
   const chain=[];
+  // 0. NMSR draws the EXACT skin from its texture code (and knows slim/classic from the flag in skins.json)
+  if(s.hash){
+    const kind=/3d\/bust/i.test(base)?"bust":/mc-heads\.net\/(?:avatar|head)/i.test(base)?"face":/mc-heads\.net\/(?:body|player|combo)/i.test(base)?"frontfull":null;
+    if(kind)chain.push(`https://nmsr.nickac.dev/${kind}/${s.hash}${s.slim===true?"?alex":s.slim===false?"?steve":""}`);
+  }
   if(s.uuid)chain.push(at(s.uuid,true));                     // 1. by UUID, fresh (survives name changes, keeps slim arms)
   if(s.name)chain.push(at(s.name,true));                     // 2. by name, fresh
   if(s.uuid)chain.push(at(s.uuid,false));                    // 3. by UUID
@@ -151,5 +156,3 @@ new MutationObserver(list=>{
 }).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:["src"]});
 walk(document.body);
 })();
-
-
