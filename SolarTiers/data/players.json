@@ -216,6 +216,28 @@
         }
       ],
       "uuid": "f845a190-f2d1-46ca-b91c-57afa2ac1fa1"
+    },
+    {
+      "username": "MaghE3",
+      "region": "EU",
+      "rankings": {
+        "Sword": "LT4",
+        "Axe": "UR",
+        "UHC": "UR",
+        "Pot": "UR",
+        "NethOP": "UR",
+        "SMP": "UR",
+        "Mace": "UR",
+        "Vanilla": "UR"
+      },
+      "history": [
+        {
+          "m": "Sword",
+          "from": "UR",
+          "to": "LT4",
+          "date": "2026-12-29T09:24:35.191Z"
+        }
+      ]
     }
   ]
 }
