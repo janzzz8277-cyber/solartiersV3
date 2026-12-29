@@ -323,4 +323,21 @@ function dedupeCompare(){
 }
 new MutationObserver(dedupeCompare).observe(document.body,{childList:true,subtree:true});
 dedupeCompare();
+/* ---------- Tiers columns: 3D bust (render.crafty.gg/3d/bust/NAME) instead of the flat head ---------- */
+document.head.appendChild(Object.assign(document.createElement("style"),{textContent:`
+.pcard .pskin{object-fit:contain;image-rendering:auto;background:transparent;border:0;border-radius:0;filter:drop-shadow(0 4px 8px #0009)}
+@media(min-width:1101px){.pcard .pskin{width:54px;height:54px}}
+.pcard.retired .pskin{filter:grayscale(1) drop-shadow(0 4px 8px #0009)}
+`}));
+function bustify(){
+  all("#content img.pskin").forEach(img=>{
+    const n=img.dataset.n;
+    if(!n||img.dataset.bs===n)return;
+    img.dataset.bs=n;
+    img.onerror=()=>fallback(img,n);
+    img.src=bust(n);
+  });
+}
+new MutationObserver(bustify).observe($("content"),{childList:true});
+bustify();
 })();
