@@ -6,7 +6,8 @@
       "modes": [
         "Sword",
         "Pot",
-        "NethOP"
+        "NethOP",
+        "SMP"
       ]
     }
   ]
