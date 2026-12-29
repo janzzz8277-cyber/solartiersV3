@@ -31,7 +31,7 @@ const fileReady=(async()=>{
     try{
       const r=await fetch(u+"?t="+Math.floor(Date.now()/6e4),{cache:"no-store"});
       if(!r.ok)continue;
-      file=new Map(Object.entries(await r.json()).map(([n,h])=>[lc(n),h]));
+      file=new Map(Object.entries(await r.json()).map(([n,v])=>[lc(n),typeof v==="string"?{h:v}:v]));
       return;
     }catch(e){}
   }
@@ -70,7 +70,7 @@ const limit=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))])
 async function currentSkin(name,uuid){
   await fileReady;
   const fh=name&&file.get(lc(name));               // data/skins.json comes straight from Mojang: use it first
-  if(fh)return {hash:fh,uuid:uuid||null,name};
+  if(fh?.h)return {hash:fh.h,uuid:uuid||fh.u||null,name,slim:!!fh.s};
   const e=await limit(live(uuid||name),WAIT);      // new players that are not in the file yet
   return {
     hash:e?.h||null,
@@ -110,6 +110,12 @@ async function process(img){
 
   const at=x=>`${base}/${encodeURIComponent(x)}${rest}`;
   const chain=[];
+  // slim skins: the texture code alone does not say "thin arms", so ask by UUID with the skin code as cache-buster
+  const bust=s.hash?"?v="+s.hash.slice(0,10):"";
+  if(s.slim&&s.uuid&&/crafty|craftdex/i.test(base)){
+    const q=rest.includes("?")?rest.replace("?","?v="+s.hash.slice(0,10)+"&"):rest+bust;
+    chain.push(`${base}/${encodeURIComponent(s.uuid)}${q}`);
+  }
   if(s.hash)chain.push(at(s.hash));                          // 1. the exact current skin
   if(s.uuid)chain.push(at(s.uuid));                          // 2. by UUID (survives name changes)
   if(s.name)chain.push(at(s.name));                          // 3. by name

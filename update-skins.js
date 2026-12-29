@@ -26,8 +26,9 @@ async function hashOf(id){
   if(!r||!r.ok)return null;
   const prop=((await r.json()).properties||[]).find(x=>x.name==="textures");
   if(!prop)return null;
-  const url=JSON.parse(Buffer.from(prop.value,"base64").toString()).textures?.SKIN?.url||"";
-  return url.split("/").pop()||null;   // players with the default skin have no SKIN entry
+  const skin=JSON.parse(Buffer.from(prop.value,"base64").toString()).textures?.SKIN;
+  const h=(skin?.url||"").split("/").pop();
+  return h?{h,u:id,s:skin.metadata?.model==="slim"?1:0}:null;   // s = 1: slim (thin arms) skin
 }
 
 (async()=>{
@@ -42,7 +43,7 @@ async function hashOf(id){
     let h=null;
     try{const id=await uuidOf(p);if(id)h=await hashOf(id)}catch(e){console.log("failed",p.username,e.message)}
     h=h||old[p.username];               // keep the last known skin when Mojang does not answer
-    if(h)out[p.username]=h;
+    if(h)out[p.username]=typeof h==="string"?{h}:h;
     await sleep(250);
   }
   const text=JSON.stringify(out,null,2)+"\n";

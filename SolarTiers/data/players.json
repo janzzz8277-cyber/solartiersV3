@@ -1,6 +1,110 @@
 {
   "players": [
     {
+      "username": "Kradusss",
+      "region": "EU",
+      "rankings": {
+        "Sword": "HT3",
+        "Axe": "HT4",
+        "UHC": "UR",
+        "Pot": "LT3",
+        "NethOP": "LT3",
+        "SMP": "LT3",
+        "Mace": "LT4",
+        "Vanilla": "UR"
+      },
+      "roles": [
+        "Tester"
+      ],
+      "history": [
+        {
+          "m": "SMP",
+          "from": "HT4",
+          "to": "LT3",
+          "date": "2026-12-29T09:04:07.721Z"
+        },
+        {
+          "m": "NethOP",
+          "from": "HT4",
+          "to": "LT3",
+          "date": "2026-12-26T14:08:44.255Z"
+        },
+        {
+          "m": "Sword",
+          "from": "LT3",
+          "to": "HT3",
+          "date": "2026-12-26T14:08:44.255Z"
+        },
+        {
+          "mode": "Axe",
+          "from": "UR",
+          "to": "LT2",
+          "t": 1797675188916
+        },
+        {
+          "mode": "Axe",
+          "from": "LT2",
+          "to": "HT2",
+          "t": 1797675194927
+        },
+        {
+          "mode": "UHC",
+          "from": "UR",
+          "to": "HT1",
+          "t": 1797675202234
+        },
+        {
+          "mode": "Mace",
+          "from": "UR",
+          "to": "HT1",
+          "t": 1797675211347
+        },
+        {
+          "mode": "Vanilla",
+          "from": "UR",
+          "to": "HT1",
+          "t": 1797675219384
+        },
+        {
+          "mode": "Sword",
+          "from": "LT3",
+          "to": "HT1",
+          "t": 1797675228607
+        },
+        {
+          "mode": "Sword",
+          "from": "HT1",
+          "to": "LT3",
+          "t": 1797675247752
+        },
+        {
+          "mode": "Axe",
+          "from": "HT2",
+          "to": "UR",
+          "t": 1797675247752
+        },
+        {
+          "mode": "UHC",
+          "from": "HT1",
+          "to": "UR",
+          "t": 1797675247752
+        },
+        {
+          "mode": "Mace",
+          "from": "HT1",
+          "to": "UR",
+          "t": 1797675247752
+        },
+        {
+          "mode": "Vanilla",
+          "from": "HT1",
+          "to": "UR",
+          "t": 1797675247752
+        }
+      ],
+      "uuid": "f845a190-f2d1-46ca-b91c-57afa2ac1fa1"
+    },
+    {
       "username": "_XARBE",
       "region": "EU",
       "rankings": {
@@ -60,6 +164,7 @@
         "Mace": "UR",
         "Vanilla": "UR"
       },
+      "history": [],
       "uuid": "0b301f26-f62f-4d37-b597-9c600d0a7116"
     },
     {
@@ -165,131 +270,6 @@
       ]
     },
     {
-      "username": "Kradusss",
-      "region": "EU",
-      "rankings": {
-        "Sword": "HT3",
-        "Axe": "HT4",
-        "UHC": "UR",
-        "Pot": "LT3",
-        "NethOP": "LT3",
-        "SMP": "LT3",
-        "Mace": "LT4",
-        "Vanilla": "UR"
-      },
-      "history": [
-        {
-          "m": "Mace",
-          "from": "UR",
-          "to": "LT4",
-          "date": "2026-12-29T10:59:41.277Z"
-        },
-        {
-          "m": "SMP",
-          "from": "UR",
-          "to": "LT3",
-          "date": "2026-12-29T10:59:41.277Z"
-        },
-        {
-          "m": "NethOP",
-          "from": "UR",
-          "to": "LT3",
-          "date": "2026-12-29T10:59:41.277Z"
-        },
-        {
-          "m": "Pot",
-          "from": "UR",
-          "to": "LT3",
-          "date": "2026-12-29T10:59:41.277Z"
-        },
-        {
-          "m": "Axe",
-          "from": "UR",
-          "to": "HT4",
-          "date": "2026-12-29T10:59:41.277Z"
-        },
-        {
-          "m": "Sword",
-          "from": "UR",
-          "to": "HT3",
-          "date": "2026-12-29T10:59:41.277Z"
-        },
-        {
-          "m": "Mace",
-          "from": "LT4",
-          "to": "UR",
-          "date": "2026-12-29T10:59:23.234Z"
-        },
-        {
-          "m": "SMP",
-          "from": "LT3",
-          "to": "UR",
-          "date": "2026-12-29T10:59:23.234Z"
-        },
-        {
-          "m": "NethOP",
-          "from": "LT3",
-          "to": "UR",
-          "date": "2026-12-29T10:59:23.234Z"
-        },
-        {
-          "m": "Pot",
-          "from": "LT3",
-          "to": "UR",
-          "date": "2026-12-29T10:59:23.234Z"
-        },
-        {
-          "m": "Axe",
-          "from": "HT4",
-          "to": "UR",
-          "date": "2026-12-29T10:59:23.234Z"
-        },
-        {
-          "m": "Sword",
-          "from": "HT3",
-          "to": "UR",
-          "date": "2026-12-29T10:59:23.234Z"
-        },
-        {
-          "m": "Mace",
-          "from": "UR",
-          "to": "LT4",
-          "date": "2026-12-28T19:48:52.709Z"
-        },
-        {
-          "m": "SMP",
-          "from": "UR",
-          "to": "LT3",
-          "date": "2026-12-28T19:48:52.709Z"
-        },
-        {
-          "m": "NethOP",
-          "from": "UR",
-          "to": "LT3",
-          "date": "2026-12-28T19:48:52.709Z"
-        },
-        {
-          "m": "Pot",
-          "from": "UR",
-          "to": "LT3",
-          "date": "2026-12-28T19:48:52.709Z"
-        },
-        {
-          "m": "Axe",
-          "from": "UR",
-          "to": "HT4",
-          "date": "2026-12-28T19:48:52.709Z"
-        },
-        {
-          "m": "Sword",
-          "from": "UR",
-          "to": "HT3",
-          "date": "2026-12-28T19:48:52.709Z"
-        }
-      ],
-      "uuid": "f845a190-f2d1-46ca-b91c-57afa2ac1fa1"
-    },
-    {
       "username": "MaghE3",
       "region": "EU",
       "rankings": {
@@ -307,7 +287,7 @@
           "m": "Sword",
           "from": "UR",
           "to": "LT4",
-          "date": "2026-12-29T09:24:35.191Z"
+          "date": "2026-12-29T09:04:31.482Z"
         }
       ]
     }
