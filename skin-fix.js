@@ -1,200 +1,208 @@
 
-// SolarTiers - Live Skin Synchronization
-// Load LAST, after fixes.js.
-// Remove old skin code from fixes.js and skin-live.js.
+/*
+ * SolarTiers - Live Skin Fix
+ * Reads the latest skin hashes from data/skins.json.
+ * Displays 3D player busts and refreshes images when the skin changes.
+ *
+ * Load this AFTER fixes.js.
+ */
 
 (() => {
-    "use strict";
+  "use strict";
 
-    const SELECTOR = "#content img.overall-avatar";
+  const scriptURL = document.currentScript?.src || location.href;
+  const scriptBase = new URL(".", scriptURL);
 
-    const REFRESH_INTERVAL = 5 * 60 * 1000;
+  const SKIN_FILES = [
+    new URL("data/skins.json", scriptBase).href,
+    new URL("SolarTiers/data/skins.json", scriptBase).href
+  ];
 
-    const SKIN_FILES = [
-        new URL("SolarTiers/data/skins.json", document.baseURI).href,
-        new URL("data/skins.json", document.baseURI).href,
-        location.origin + "/solartiersV3/SolarTiers/data/skins.json"
-    ];
+  const SKIN_TTL = 60 * 1000;
+  const FALLBACK = "https://mc-heads.net/body/";
 
-    let skins = {};
-    let lastLoaded = "";
-    let loading = false;
+  let skins = new Map();
+  let lastLoad = 0;
+  let loading = null;
 
-    const style = document.createElement("style");
+  const normalize = value =>
+    String(value || "").trim().toLowerCase();
 
-    style.textContent = `
-        #content img.overall-avatar {
-            object-fit: contain !important;
-            image-rendering: auto !important;
-            background: transparent !important;
-            border: 0 !important;
-            border-radius: 0 !important;
-            filter: drop-shadow(0 4px 8px #0009);
-        }
+  function getPlayerName(img) {
+    return (
+      img.dataset.n ||
+      img.dataset.username ||
+      (img.alt || "")
+        .replace(/\s+(avatar|bust)$/i, "")
+        .trim()
+    );
+  }
 
-        #content .pcard.retired img.overall-avatar {
-            filter: grayscale(1) drop-shadow(0 4px 8px #0009);
-        }
-    `;
+  function getSkin(name) {
+    return skins.get(normalize(name)) || null;
+  }
 
-    document.head.appendChild(style);
-
-    function getName(img) {
-        return (
-            img.dataset.n ||
-            (img.alt || "").replace(/\s+(avatar|bust)$/i, "")
-        ).trim();
+  async function loadSkins(force = false) {
+    if (!force && Date.now() - lastLoad < SKIN_TTL) {
+      return skins;
     }
 
-    function getSkin(name) {
-        if (!name) return null;
+    if (loading) return loading;
 
-        const key = Object.keys(skins).find(
-            item => item.toLowerCase() === name.toLowerCase()
-        );
-
-        if (!key) return null;
-
-        const entry = skins[key];
-
-        return typeof entry === "string"
-            ? { h: entry }
-            : entry;
-    }
-
-    function updateImage(img) {
-        const name = getName(img);
-
-        if (!name || !/^[a-zA-Z0-9_]{1,16}$/.test(name)) {
-            return;
-        }
-
-        const skin = getSkin(name);
-
-        // Use the actual Mojang UUID whenever available.
-        const id = skin?.u || name;
-
-        // Hash changes force a new image URL and bypass browser/CDN cache.
-        const version = skin?.h || "default";
-
-        const key = name + "|" + id + "|" + version;
-
-        if (img.dataset.skinVersion === key) {
-            return;
-        }
-
-        img.dataset.skinVersion = key;
-        img.dataset.skinFallback = "0";
-
-        const primary =
-            "https://render.crafty.gg/3d/bust/" +
-            encodeURIComponent(id) +
-            "?v=" + encodeURIComponent(version);
-
-        const fallback =
-            "https://mc-heads.net/body/" +
-            encodeURIComponent(id) +
-            "/100?v=" + encodeURIComponent(version);
-
-        img.onerror = () => {
-            if (img.dataset.skinVersion !== key) return;
-
-            if (img.dataset.skinFallback === "0") {
-                img.dataset.skinFallback = "1";
-                img.src = fallback;
-            } else {
-                img.onerror = null;
-            }
-        };
-
-        img.src = primary;
-    }
-
-    function updateAll() {
-        document.querySelectorAll(SELECTOR).forEach(updateImage);
-    }
-
-    async function loadSkins() {
-        if (loading) return;
-
-        loading = true;
-
+    loading = (async () => {
+      for (const file of SKIN_FILES) {
         try {
-            for (const url of SKIN_FILES) {
-                try {
-                    const response = await fetch(
-                        url + "?t=" + Date.now(),
-                        { cache: "no-store" }
-                    );
+          const response = await fetch(
+            file + "?t=" + Date.now(),
+            { cache: "no-store" }
+          );
 
-                    if (!response.ok) continue;
+          if (!response.ok) continue;
 
-                    const data = await response.json();
+          const data = await response.json();
 
-                    if (!data || typeof data !== "object" ||
-                        Array.isArray(data)) {
-                        continue;
-                    }
+          const next = new Map();
 
-                    skins = data;
-                    lastLoaded = url;
+          for (const [name, value] of Object.entries(data)) {
+            const entry =
+              typeof value === "string"
+                ? { h: value }
+                : value;
 
-                    console.log(
-                        "[SolarTiers] Skins loaded:",
-                        Object.keys(skins).length,
-                        url
-                    );
-
-                    updateAll();
-                    return;
-                } catch (error) {
-                    console.warn(
-                        "[SolarTiers] Could not load:",
-                        url
-                    );
-                }
+            if (entry && entry.h) {
+              next.set(normalize(name), entry);
             }
+          }
 
-            console.error(
-                "[SolarTiers] Could not load skins.json"
-            );
+          skins = next;
+          lastLoad = Date.now();
 
-            // Keep the existing avatars if JSON is unavailable.
-            updateAll();
+          console.log(
+            "[SolarTiers] Loaded skins:",
+            skins.size
+          );
 
-        } finally {
-            loading = false;
+          return skins;
+        } catch (error) {
+          console.warn(
+            "[SolarTiers] Skin file failed:",
+            file,
+            error
+          );
         }
+      }
+
+      return skins;
+    })();
+
+    try {
+      return await loading;
+    } finally {
+      loading = null;
+    }
+  }
+
+  function makeBustURL(name, entry) {
+    const version = entry?.h || "latest";
+
+    return (
+      "https://render.crafty.gg/3d/bust/" +
+      encodeURIComponent(name) +
+      "?v=" +
+      encodeURIComponent(version)
+    );
+  }
+
+  function setBust(img, name, entry) {
+    if (!name) return;
+
+    const version = entry?.h || "latest";
+    const marker = normalize(name) + ":" + version;
+
+    if (img.dataset.skinVersion === marker) {
+      return;
     }
 
-    function start() {
-        const content = document.querySelector("#content");
+    img.dataset.skinVersion = marker;
 
-        if (!content) {
-            setTimeout(start, 500);
-            return;
-        }
+    const bustURL = makeBustURL(name, entry);
 
-        updateAll();
-        loadSkins();
+    img.onerror = () => {
+      img.onerror = null;
 
-        const observer = new MutationObserver(() => {
-            updateAll();
-        });
+      img.src =
+        FALLBACK +
+        encodeURIComponent(name) +
+        "/100?v=" +
+        encodeURIComponent(version);
+    };
 
-        observer.observe(content, {
-            childList: true,
-            subtree: true,
-            attributes: true,
-            attributeFilter: ["alt", "data-n"]
-        });
+    img.src = bustURL;
+  }
+
+  function updateImages() {
+    const images = document.querySelectorAll(
+      "#content img.overall-avatar, #content img.pskin"
+    );
+
+    images.forEach(img => {
+      const name = getPlayerName(img);
+
+      if (!name) return;
+
+      const entry = getSkin(name);
+
+      setBust(img, name, entry);
+    });
+  }
+
+  async function refresh(force = false) {
+    await loadSkins(force);
+    updateImages();
+  }
+
+  // Public functions for other SolarTiers scripts.
+  window.SolarTiersSkins = {
+    refresh: () => refresh(true),
+
+    get: name => getSkin(name),
+
+    bustURL: name => {
+      const entry = getSkin(name);
+      return makeBustURL(name, entry);
+    }
+  };
+
+  // Watch for newly rendered players.
+  const observer = new MutationObserver(() => {
+    updateImages();
+  });
+
+  const start = async () => {
+    await refresh(true);
+
+    const content = document.getElementById("content");
+
+    if (content) {
+      observer.observe(content, {
+        childList: true,
+        subtree: true
+      });
     }
 
-    start();
-
-    // Re-fetch skins.json and update changed skins automatically.
+    // Check GitHub skins.json every minute.
     setInterval(() => {
-        loadSkins();
-    }, REFRESH_INTERVAL);
+      refresh(true);
+    }, SKIN_TTL);
 
+    console.log("[SolarTiers] Skin system started.");
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start, {
+      once: true
+    });
+  } else {
+    start();
+  }
 })();
