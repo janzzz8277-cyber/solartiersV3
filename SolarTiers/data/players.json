@@ -4,7 +4,7 @@
       "username": "Kradusss",
       "region": "EU",
       "rankings": {
-        "Sword": "HT3",
+        "Sword": "LT3",
         "Axe": "HT4",
         "UHC": "UR",
         "Pot": "LT3",
@@ -17,6 +17,12 @@
         "Tester"
       ],
       "history": [
+        {
+          "m": "Sword",
+          "from": "HT3",
+          "to": "LT3",
+          "date": "2026-12-29T21:03:00.208Z"
+        },
         {
           "m": "SMP",
           "from": "HT4",
