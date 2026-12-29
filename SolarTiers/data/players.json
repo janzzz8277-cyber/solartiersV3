@@ -290,6 +290,28 @@
           "date": "2026-12-29T09:04:31.482Z"
         }
       ]
+    },
+    {
+      "username": "wyn9",
+      "region": "EU",
+      "rankings": {
+        "Sword": "UR",
+        "Axe": "UR",
+        "UHC": "UR",
+        "Pot": "UR",
+        "NethOP": "UR",
+        "SMP": "LT3",
+        "Mace": "UR",
+        "Vanilla": "UR"
+      },
+      "history": [
+        {
+          "m": "SMP",
+          "from": "UR",
+          "to": "LT3",
+          "date": "2026-12-29T17:41:49.768Z"
+        }
+      ]
     }
   ]
 }
