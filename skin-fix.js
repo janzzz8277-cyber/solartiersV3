@@ -31,7 +31,7 @@ const fileReady=(async()=>{
     try{
       const r=await fetch(u+"?t="+Math.floor(Date.now()/6e4),{cache:"no-store"});
       if(!r.ok)continue;
-      file=new Map(Object.entries(await r.json()).map(([n,v])=>[lc(n),typeof v==="string"?{h:v}:v]));
+      file=new Map(Object.entries(await r.json()).map(([n,h])=>[lc(n),h]));
       return;
     }catch(e){}
   }
@@ -70,7 +70,7 @@ const limit=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))])
 async function currentSkin(name,uuid){
   await fileReady;
   const fh=name&&file.get(lc(name));               // data/skins.json comes straight from Mojang: use it first
-  if(fh?.h)return {hash:fh.h,uuid:uuid||fh.u||null,name,slim:fh.s===undefined?null:!!fh.s};
+  if(fh)return {hash:fh,uuid:uuid||null,name};
   const e=await limit(live(uuid||name),WAIT);      // new players that are not in the file yet
   return {
     hash:e?.h||null,
@@ -106,17 +106,10 @@ async function process(img){
   if(known){name=known.username;if(known.uuid)uuid=strip(known.uuid)}
 
   const s=await currentSkin(name,uuid);
-  if(s.slim==null&&known&&typeof known.slim==="boolean")s.slim=known.slim;   // or set "slim":true on the player in players.json
   if(img.getAttribute("src")!==src)return;                   // the page changed this picture meanwhile
 
   const at=x=>`${base}/${encodeURIComponent(x)}${rest}`;
   const chain=[];
-  // Slim (thin-arm) skins: the texture code does not say "thin arms" and crafty draws them with thick arms,
-  // so these are drawn by NMSR, which takes the code AND the model.
-  if(s.hash&&s.slim===true){
-    const kind=/3d\/bust/i.test(base)?"bust":/mc-heads\.net\/(?:avatar|head)/i.test(base)?"face":/mc-heads\.net\/(?:body|player|combo)/i.test(base)?"frontfull":null;
-    if(kind)chain.push(`https://nmsr.nickac.dev/${kind}/${s.hash}?alex`);
-  }
   if(s.hash)chain.push(at(s.hash));                          // 1. the exact current skin
   if(s.uuid)chain.push(at(s.uuid));                          // 2. by UUID (survives name changes)
   if(s.name)chain.push(at(s.name));                          // 3. by name
