@@ -1,0 +1,48 @@
+name: Update skins
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+  push:
+    paths: ["**/players.json"]
+permissions:
+  contents: write
+jobs:
+  skins:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read current skins from Mojang
+        run: |
+          python3 - <<'PY'
+          import base64, json, pathlib, re, time, urllib.request
+          root = next(pathlib.Path(".").rglob("fixes.js")).parent
+          players = root / "data" / "players.json"
+          if players.exists():
+              d = json.loads(players.read_text(encoding="utf-8"))
+              names = [p["username"] for p in (d if isinstance(d, list) else d["players"])]
+          else:
+              names = re.findall(r'username:"([A-Za-z0-9_]+)"', (root / "index.html").read_text(encoding="utf-8"))
+          out = root / "data" / "skins.json"
+          skins = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
+          def get(url):
+              with urllib.request.urlopen(url, timeout=15) as r:
+                  return json.load(r)
+          for name in names:
+              try:
+                  uid = get("https://api.mojang.com/users/profiles/minecraft/" + name)["id"]
+                  prof = get("https://sessionserver.mojang.com/session/minecraft/profile/" + uid)
+                  tex = json.loads(base64.b64decode(prof["properties"][0]["value"]))
+                  skins[name] = tex["textures"]["SKIN"]["url"].rsplit("/", 1)[-1]
+              except Exception as e:
+                  print("skipped", name, e)
+              time.sleep(2)
+          out.parent.mkdir(exist_ok=True)
+          out.write_text(json.dumps(skins, indent=2) + "\n", encoding="utf-8")
+          PY
+      - name: Save if something changed
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A -- '*skins.json'
+          git diff --cached --quiet || (git commit -m "Update skins" && git push)
