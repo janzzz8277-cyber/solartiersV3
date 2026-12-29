@@ -63,7 +63,7 @@
       "uuid": "0b301f26-f62f-4d37-b597-9c600d0a7116"
     },
     {
-      "username": "T_h_r_i_f_t_y",
+      "username": "FreestyleNk",
       "region": "EU",
       "rankings": {
         "Sword": "UR",
@@ -178,6 +178,78 @@
         "Vanilla": "UR"
       },
       "history": [
+        {
+          "m": "Mace",
+          "from": "UR",
+          "to": "LT4",
+          "date": "2026-12-29T10:59:41.277Z"
+        },
+        {
+          "m": "SMP",
+          "from": "UR",
+          "to": "LT3",
+          "date": "2026-12-29T10:59:41.277Z"
+        },
+        {
+          "m": "NethOP",
+          "from": "UR",
+          "to": "LT3",
+          "date": "2026-12-29T10:59:41.277Z"
+        },
+        {
+          "m": "Pot",
+          "from": "UR",
+          "to": "LT3",
+          "date": "2026-12-29T10:59:41.277Z"
+        },
+        {
+          "m": "Axe",
+          "from": "UR",
+          "to": "HT4",
+          "date": "2026-12-29T10:59:41.277Z"
+        },
+        {
+          "m": "Sword",
+          "from": "UR",
+          "to": "HT3",
+          "date": "2026-12-29T10:59:41.277Z"
+        },
+        {
+          "m": "Mace",
+          "from": "LT4",
+          "to": "UR",
+          "date": "2026-12-29T10:59:23.234Z"
+        },
+        {
+          "m": "SMP",
+          "from": "LT3",
+          "to": "UR",
+          "date": "2026-12-29T10:59:23.234Z"
+        },
+        {
+          "m": "NethOP",
+          "from": "LT3",
+          "to": "UR",
+          "date": "2026-12-29T10:59:23.234Z"
+        },
+        {
+          "m": "Pot",
+          "from": "LT3",
+          "to": "UR",
+          "date": "2026-12-29T10:59:23.234Z"
+        },
+        {
+          "m": "Axe",
+          "from": "HT4",
+          "to": "UR",
+          "date": "2026-12-29T10:59:23.234Z"
+        },
+        {
+          "m": "Sword",
+          "from": "HT3",
+          "to": "UR",
+          "date": "2026-12-29T10:59:23.234Z"
+        },
         {
           "m": "Mace",
           "from": "UR",
