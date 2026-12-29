@@ -1,9 +1,37 @@
 {
-  "_XARBE": "4063780058697e7c78fe4819f80328257301117a86e7f2e42c5ff63b44f81d3f",
-  "Tato_17": "90e75cd429ba6331cd210b9bd19399527ee3bab467b5a9f61cb8a27b177f6789",
-  "zukiGog": "ec7d7f8e9594e768d4fce389983ef7b5fd72b4859d72fe0daca4e6bf20a10f33",
-  "Certifiedbunz": "55eb8b89a7b26d3f6a79c6ee11d2e35cdb60672efe4cd4216dc82d2f3e158732",
-  "FreestyleNk": "1482d119d13a89c266e1b583226749ba6579f2339efb1fd8d3e5c51009f5695d",
-  "_GEGELA_": "22204289b6187940c272ed8933288d9335a7029df29b64e48ca982c460d88e29",
-  "Kradusss": "a385d92410cb0c305c7b438cc7ba24f18917c97bdd4b10384eb2e93cd48fcd71"
+  "Kradusss": {
+    "h": "a385d92410cb0c305c7b438cc7ba24f18917c97bdd4b10384eb2e93cd48fcd71",
+    "u": "f845a190f2d146cab91c57afa2ac1fa1",
+    "s": 1
+  },
+  "_XARBE": {
+    "h": "4063780058697e7c78fe4819f80328257301117a86e7f2e42c5ff63b44f81d3f",
+    "u": "2fa82c23fac44430ac037cd42646bf5a",
+    "s": 1
+  },
+  "Tato_17": {
+    "h": "90e75cd429ba6331cd210b9bd19399527ee3bab467b5a9f61cb8a27b177f6789",
+    "u": "7910531068c940f38158ebd7f6fd205e",
+    "s": 0
+  },
+  "zukiGog": {
+    "h": "ec7d7f8e9594e768d4fce389983ef7b5fd72b4859d72fe0daca4e6bf20a10f33",
+    "u": "72234a299908461aa7f028e45aed374f",
+    "s": 0
+  },
+  "Certifiedbunz": {
+    "h": "55eb8b89a7b26d3f6a79c6ee11d2e35cdb60672efe4cd4216dc82d2f3e158732",
+    "u": "0b301f26f62f4d37b5979c600d0a7116",
+    "s": 0
+  },
+  "FreestyleNk": {
+    "h": "1482d119d13a89c266e1b583226749ba6579f2339efb1fd8d3e5c51009f5695d",
+    "u": "b8defde1743449d1a4d4a4255814e6b7",
+    "s": 1
+  },
+  "_GEGELA_": {
+    "h": "22204289b6187940c272ed8933288d9335a7029df29b64e48ca982c460d88e29",
+    "u": "103d00d7454d45c491118f96aca56b72",
+    "s": 0
+  }
 }
