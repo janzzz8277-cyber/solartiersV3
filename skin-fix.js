@@ -108,18 +108,22 @@ async function process(img){
   const s=await currentSkin(name,uuid);
   if(img.getAttribute("src")!==src)return;                   // the page changed this picture meanwhile
 
-  const at=x=>`${base}/${encodeURIComponent(x)}${rest}`;
+  // The services do NOT accept a texture code (they answer with a default Steve), so we ask by UUID / name
+  // and add the skin code only as a cache-buster: a new skin = a new address = a fresh picture.
+  const v=s.hash?s.hash.slice(0,10):"";
+  const withV=r=>{
+    if(!v)return r;
+    const p=new URLSearchParams(r.startsWith("?")?r.slice(1):"");
+    p.set("v",v);
+    return "?"+p;
+  };
+  const at=(x,fresh)=>`${base}/${encodeURIComponent(x)}${fresh?withV(rest):rest}`;
   const chain=[];
-  // slim skins: the texture code alone does not say "thin arms", so ask by UUID with the skin code as cache-buster
-  const bust=s.hash?"?v="+s.hash.slice(0,10):"";
-  if(s.slim&&s.uuid&&/crafty|craftdex/i.test(base)){
-    const q=rest.includes("?")?rest.replace("?","?v="+s.hash.slice(0,10)+"&"):rest+bust;
-    chain.push(`${base}/${encodeURIComponent(s.uuid)}${q}`);
-  }
-  if(s.hash)chain.push(at(s.hash));                          // 1. the exact current skin
-  if(s.uuid)chain.push(at(s.uuid));                          // 2. by UUID (survives name changes)
-  if(s.name)chain.push(at(s.name));                          // 3. by name
-  if(/crafty|craftdex/i.test(base)&&(s.uuid||s.name))        // 4. last resort: the other service
+  if(s.uuid)chain.push(at(s.uuid,true));                     // 1. by UUID, fresh (survives name changes, keeps slim arms)
+  if(s.name)chain.push(at(s.name,true));                     // 2. by name, fresh
+  if(s.uuid)chain.push(at(s.uuid,false));                    // 3. by UUID
+  if(s.name)chain.push(at(s.name,false));                    // 4. by name
+  if(/crafty|craftdex/i.test(base)&&(s.uuid||s.name))        // 5. last resort: the other service
     chain.push(`https://mc-heads.net/body/${encodeURIComponent(s.uuid||s.name)}/256`);
 
   const broken=img.complete&&img.naturalWidth===0;           // the current picture did not load at all
