@@ -1,6 +1,7 @@
 // SolarTiers: always show the CURRENT skin of every player (also after a skin or name change)
 // Load LAST, after fixes.js:  <script src="skin-fix.js"></script>
 // It replaces the old skin code in fixes.js and skin-live.js (remove those two, see the notes).
+// It also puts the 3D bust  https://render.crafty.gg/3d/bust/{ign}  on every player in the Tiers columns.
 (()=>{
 const TTL=20*60*1000;        // a found skin is remembered for 20 minutes
 const BAD_TTL=5*60*1000;     // "not found" (offline-mode players) is remembered for 5 minutes
@@ -27,9 +28,9 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
 /* ---------- data/skins.json (written by GitHub, only a backup now) ---------- */
 let file=new Map();
 const fileReady=(async()=>{
-  for(const u of ["data/skins.json","SolarTiers/data/skins.json"]){
+  for(const u of ["SolarTiers/data/skins.json","data/skins.json"]){
     try{
-      const r=await fetch(u,{cache:"no-store"});
+      const r=await fetch(u+"?t="+Math.floor(Date.now()/6e4),{cache:"no-store"});
       if(!r.ok)continue;
       file=new Map(Object.entries(await r.json()).map(([n,h])=>[lc(n),h]));
       return;
@@ -69,9 +70,11 @@ const limit=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))])
 // the newest skin code for a player, found by UUID when we have it (names can change)
 async function currentSkin(name,uuid){
   await fileReady;
-  const e=await limit(live(uuid||name),WAIT);
+  const fh=name&&file.get(lc(name));               // data/skins.json comes straight from Mojang: use it first
+  if(fh)return {hash:fh,uuid:uuid||null,name};
+  const e=await limit(live(uuid||name),WAIT);      // new players that are not in the file yet
   return {
-    hash:e?.h||(name&&file.get(lc(name)))||null,
+    hash:e?.h||null,
     uuid:uuid||e?.u||null,
     name:name||e?.n||null
   };
@@ -124,6 +127,29 @@ async function process(img){
       return;
     }
   }
+}
+
+/* ---------- Tiers columns: 3D bust  https://render.crafty.gg/3d/bust/{ign}  instead of the flat head ---------- */
+document.head.appendChild(Object.assign(document.createElement("style"),{textContent:`
+#content .pcard .pskin{object-fit:contain;image-rendering:auto;background:transparent;border:0;border-radius:0;filter:drop-shadow(0 4px 8px #0009)}
+@media(min-width:1101px){#content .pcard .pskin{width:54px;height:54px}}
+#content .pcard.retired .pskin{filter:grayscale(1) drop-shadow(0 4px 8px #0009)}
+`}));
+function bustify(){
+  const box=document.getElementById("content");
+  if(!box)return;
+  box.querySelectorAll("img.pskin").forEach(img=>{
+    const n=img.dataset.n||(img.alt||"").replace(/ avatar$/,"");
+    if(!n||img.dataset.crb===n)return;
+    img.dataset.crb=n;
+    img.onerror=()=>{img.onerror=null;img.src="https://mc-heads.net/body/"+encodeURIComponent(n)+"/100"};   // only if crafty is down
+    img.src="https://render.crafty.gg/3d/bust/"+encodeURIComponent(n);
+  });
+}
+{
+  const box=document.getElementById("content");
+  if(box)new MutationObserver(bustify).observe(box,{childList:true,subtree:true});
+  bustify();
 }
 
 /* ---------- watch the whole page ---------- */
