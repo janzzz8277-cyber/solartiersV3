@@ -166,18 +166,54 @@
     },
     {
       "username": "Kradusss",
-      "region": "NA",
+      "region": "EU",
       "rankings": {
-        "Sword": "UR",
-        "Axe": "UR",
+        "Sword": "HT3",
+        "Axe": "HT4",
         "UHC": "UR",
-        "Pot": "UR",
-        "NethOP": "UR",
-        "SMP": "UR",
-        "Mace": "UR",
+        "Pot": "LT3",
+        "NethOP": "LT3",
+        "SMP": "LT3",
+        "Mace": "LT4",
         "Vanilla": "UR"
       },
       "history": [
+        {
+          "m": "Mace",
+          "from": "UR",
+          "to": "LT4",
+          "date": "2026-12-29T10:59:41.277Z"
+        },
+        {
+          "m": "SMP",
+          "from": "UR",
+          "to": "LT3",
+          "date": "2026-12-29T10:59:41.277Z"
+        },
+        {
+          "m": "NethOP",
+          "from": "UR",
+          "to": "LT3",
+          "date": "2026-12-29T10:59:41.277Z"
+        },
+        {
+          "m": "Pot",
+          "from": "UR",
+          "to": "LT3",
+          "date": "2026-12-29T10:59:41.277Z"
+        },
+        {
+          "m": "Axe",
+          "from": "UR",
+          "to": "HT4",
+          "date": "2026-12-29T10:59:41.277Z"
+        },
+        {
+          "m": "Sword",
+          "from": "UR",
+          "to": "HT3",
+          "date": "2026-12-29T10:59:41.277Z"
+        },
         {
           "m": "Mace",
           "from": "LT4",
