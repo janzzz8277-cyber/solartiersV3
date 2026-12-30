@@ -331,7 +331,7 @@
       "username": "Valerchuk23324",
       "region": "EU",
       "rankings": {
-        "Sword": "UR",
+        "Sword": "LT3",
         "Axe": "UR",
         "UHC": "UR",
         "Pot": "LT3",
@@ -341,6 +341,12 @@
         "Vanilla": "UR"
       },
       "history": [
+        {
+          "m": "Sword",
+          "from": "UR",
+          "to": "LT3",
+          "date": "2026-12-30T15:57:30.479Z"
+        },
         {
           "m": "Pot",
           "from": "UR",
