@@ -334,13 +334,19 @@
         "Sword": "UR",
         "Axe": "UR",
         "UHC": "UR",
-        "Pot": "UR",
+        "Pot": "LT3",
         "NethOP": "LT3",
         "SMP": "UR",
         "Mace": "UR",
         "Vanilla": "UR"
       },
       "history": [
+        {
+          "m": "Pot",
+          "from": "UR",
+          "to": "LT3",
+          "date": "2026-12-30T15:50:59.769Z"
+        },
         {
           "m": "NethOP",
           "from": "UR",
