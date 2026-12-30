@@ -325,6 +325,29 @@
         }
       ],
       "uuid": "5c7d7d31-5a2a-4346-8ae4-cb7e4c8c2815"
+    },
+    {
+      "username": "Valerchuk23324",
+      "region": "EU",
+      "rankings": {
+        "Sword": "UR",
+        "Axe": "UR",
+        "UHC": "UR",
+        "Pot": "UR",
+        "NethOP": "LT3",
+        "SMP": "UR",
+        "Mace": "UR",
+        "Vanilla": "UR"
+      },
+      "history": [
+        {
+          "m": "NethOP",
+          "from": "UR",
+          "to": "LT3",
+          "date": "2026-12-30T11:30:20.066Z"
+        }
+      ],
+      "uuid": "7f0b4830-81e9-4374-a37e-6f86b52a63aa"
     }
   ]
 }
