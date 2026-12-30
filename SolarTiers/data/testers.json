@@ -9,6 +9,13 @@
         "NethOP",
         "SMP"
       ]
+    },
+    {
+      "name": "wyn9",
+      "region": "EU",
+      "modes": [
+        "SMP"
+      ]
     }
   ]
 }
