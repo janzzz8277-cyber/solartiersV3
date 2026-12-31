@@ -373,6 +373,29 @@
         }
       ],
       "uuid": "7f0b4830-81e9-4374-a37e-6f86b52a63aa"
+    },
+    {
+      "username": "Gegi777",
+      "region": "EU",
+      "rankings": {
+        "Sword": "LT4",
+        "Axe": "UR",
+        "UHC": "UR",
+        "Pot": "UR",
+        "NethOP": "UR",
+        "SMP": "UR",
+        "Mace": "UR",
+        "Vanilla": "UR"
+      },
+      "history": [
+        {
+          "m": "Sword",
+          "from": "UR",
+          "to": "LT4",
+          "date": "2026-12-31T16:35:26.009Z"
+        }
+      ],
+      "uuid": "517cbb60-fbc5-497b-a554-eadfe5a6cb5f"
     }
   ]
 }
